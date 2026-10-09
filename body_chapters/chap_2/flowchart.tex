@@ -1,0 +1,69 @@
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.97cm,
+    process/.style={draw, rectangle, rounded corners, align=center, minimum width=3.2cm, minimum height=0.9cm},
+    arrow/.style={->, thick},
+]
+
+%========================
+% Inputs (left side)
+%========================
+\node (Ain) [process] {Inventory \& Roads};
+\node (Bin) [process, below=of Ain] {Fire Perimeters \& Severity};
+\node (Cin) [process, below=of Bin] {Salvageability \& Grade Transitions};
+\node (Din) [process, below=of Cin] {Prices / Costs \& Stumpage};
+
+% State assembler
+\node (S) [process, right=4cm of Bin] {State Assembler $S_t$};
+
+% Connections to state
+\draw [arrow] (Ain.east) -- ++(1,0) |- (S.west);
+\draw [arrow] (Bin.east) -- (S.west);
+\draw [arrow] (Cin.east) -- ++(1,0) |- (S.west);
+\draw [arrow] (Din.east) -- ++(1,0) |- (S.west);
+
+%========================
+% Rolling horizon
+%========================
+\node (P1) [process, below=of S] {ws3 Pre-fire Plan};
+\node (C1) [process, below=of P1] {Pre-fire Contract Design (Stage 1)};
+\node (E1) [process, below=of C1] {Pre-fire Agent Executes (Rule-based Stage 2)};
+\node (F)  [process, below=of E1] {Fire Realization in $[t, t+\Delta]$};
+
+\node (P2) [process, below=of F] {Optional ws3 Post-fire Problem};
+\node (C2) [process, below=of P2] {Post-fire Contract Design (Stage 1)};
+\node (E2) [process, below=of C2] {Post-fire Agent Executes (Rule-based Stage 2)};
+\node (Snext) [process, below=of E2] {Roll Horizon to $S_{t+1}$};
+
+% Flow arrows
+\draw [arrow] (S) -- (P1);
+\draw [arrow] (P1) -- (C1);
+\draw [arrow] (C1) -- (E1);
+\draw [arrow] (E1) -- (F);
+\draw [arrow] (F) -- (P2);
+\draw [arrow] (P2) -- (C2);
+\draw [arrow] (C2) -- (E2);
+\draw [arrow] (E2) -- (Snext);
+
+% optional side transition
+\draw [arrow] (F.east) -- ++(1,0) |- (C2.east);
+
+%========================
+% Rolling horizon box
+%========================
+\node[
+    draw=black,
+    thick,
+    dashed,
+    fit=(P1)(E2),
+    inner sep=0.5cm,
+    label={[xshift=2.5cm, yshift=-0.15cm]above:Rolling Horizon (per $t$)}
+] {};
+
+\end{tikzpicture}
+
+\caption{Overview of the Wildfire Salvage Model}
+\label{fig:wildfire_model}
+\end{figure}

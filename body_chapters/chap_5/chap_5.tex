@@ -1,0 +1,111 @@
+\chapter{Conclusion} 
+This concluding chapter summarizes the contributions of this thesis, presents limitations and areas of further research as well as providing final remarks. 
+\section{Summary of Findings and Implications for Practice}
+The first objective of this project was to test the proof-of-concept of an open-source reusable modelling framework to address and improve accessibility and reproducibility of forest operations modelling, to better support future work of researchers and practitioners in response to the question: Is there a generalized formulation of the forest operational planning problem that can be adapted to a series of operational environments in British Columbia? 
+This objective was addressed in chapter 2 and 3, first systematically reviewing the current tools available and then presenting and evaluating a tool for forest operational planning. The secondary objective was to explore the applicability of this forest operational planning model framework as it anticipates and responds to future challenges, approaching the question: How can simulation modelling frameworks improve agility of forest operational planning in anticipation of future challenges? This objective was addressed in Chapter 3, applying the tool developed to a series of case studies and solving using multiple solution techniques to evaluate the tool's performance. 
+
+\subsection{Chapter Two: Systematic Review of Operations Research-based Solutions to Forest Operations Planning}
+Chapter Two established foundational knowledge in forest operational planning tools by systemically reviewing the available literature. Using a systematic review approach, we identified the strengths, limitations and barriers to adoption of forest operations planning models. Of the models and tools we reviewed, site-specificity was maintained as a key component of forest operational planning models. However, it was recognized as a limiting factor in using these models for any other site besides the one they were specifically developed for. The structural design approach of the models largely employed a hard-coding approach rather than including site-specificity as a design parameter. In addition to this common design decision, there was a recognized limited application of open-source and accessible tools despite a recognized need. Following the review of the literature, a design checklist was developed to inform future model development in an effort to support more accessible and usable tools for forest practitioners.
+
+\subsection{Chapter Three: An Open-Source Generalized Framework for Forest Operations Planning}
+Building off of the strengths, limitations and design checklist presented in Chapter 2 in the current state of forest operational planning models, Chapter 3 presents and evaluates an open-source generalized modelling engine for machine scheduling in forest operational planning. 
+\begin{itemize}
+    \item What did the modelling engine represent 
+    \item What was evaluated
+    \item What the evaluation showed 
+    \item Implications
+\end{itemize}
+
+Focusing on the development and formulation of a generalized engine for exploring the forest operational planning solution space, 
+
+The modelling framework can produce at greater efficiency a range of possibilities that forest managers can choose from, connecting technological development to the needs of the operational planning forester.
+\begin{itemize}
+    \item Discussion will be SWOT focused, including highlighting areas of opportunity to use these mapped trade-offs to communicate forest management decisions out to the public as well as add to the discussion of what 'good' operational plan options look like from an OR lens.
+    \item This framework can be used to test ‘what-if’ scenarios of the counterfactual, allowing forest managers greater flexibility in assessing the impact of innovative ideas (e.g., changes to equipment, different scheduling, impact of fires) on the operational planning. These contributions (tools) can inform decision-making, allowing current operational planning strategies to be modelled and compared with the outputs of different management alternatives.
+    \item The development of an open-source modelling framework contributes to accessible forestry as related to transparency, social license conversation etc Value of accessibility as a form of extension, allowing for more transparent information sharing of forestry practices. I would argue that an open-source model in forest operational planning is a form of anticipatory extension in forestry as it takes steps towards making these planning efforts accessible and supports information sharing and decision-making for forest practitioners \citep{hoffman2025extension} accessibility and diversity of materials that support information sharing, learning, and decision-making for forest practitioners. 
+    \item Can be used by grad students and other academic uses to explore operational planning including using it to create outputs that can be loaded into strategic planning tools to further bridge between strategic and operational planning levels, strengthening those available linkages
+\end{itemize}
+\subsection{Integrated Findings}
+\begin{itemize}
+    \item We identified systemic design barriers in forest operational planning tools in Chapter Two and then in Chapter Three, demonstrated a proof-of-concept for a solution to solve or attempt to solve some of these challenges and evaluated this proof-of-concept tool's rolling-horizon performance limits. 
+    \item Showing that the generalized formulation is feasible and adaptable to a variety of operational environments, using BC as the case study with the acknowledgement that if it can work in BC it should be able to work elsewhere. 
+    \item Showing how open-source planning tools can support agility, transparency, and knowledge transfer 
+    \item Implications for future research are denoted in section 4.2. 
+\end{itemize}
+\subsection{Limitations}
+\begin{itemize}
+    \item Can use RESULTS in the future and validate findings using past operational plans that have been harvested 
+\end{itemize}
+\subsection{Practical Implications}
+\begin{itemize}
+    \item Linkages of cost and productivity for more integrated planning 
+    \item Scenario testing, trade-off mapping, using by practitioners 
+    \item Alignment with provincial initiatives for accessible decision support tools 
+    \item How open-source tools support transparency, communications, public trust 
+\end{itemize}
+
+\section{Further Research}
+The development of an open-source and generalized tool for machine scheduling in forest operational planning represents an important step towards improving the transparency and adaptability of forest operations. This thesis demonstrates the proof-of-concept of this tool and this section outlines several opportunities for future research and tool development to strengthen its contribution to sustainable forest operations and management. Additionally, in each chapter, more specific opportunities for future research are linked to their respective articles. 
+\subsection{Scenario Analysis for Operational Innovation}
+Using the model to enable accurate scenario modelling and analysis of the counterfactual without incurring implementation costs. This is nested within a broader appreciation that the computational approaches will allow us to explore what we haven’t before using this proposed combination of computational and quantitative measures. This framework can be used to test ‘what-if’ scenarios of the counterfactual, allowing forest managers greater flexibility in assessing the impact of innovative ideas (e.g., changes to equipment, different scheduling, impact of fires) on the operational planning. As echoed in \citet{boston2001development}'s recognition that the increased change in regulatory and political drivers of change alongside climate change can result in more companies asking "what-if" questions. This can be a useful tool to ask these questions and to explore these decision spaces quite quickly. By exploring the potential effects of these decisions using the model, more testable and defendable guesses. These contributions (tools) can inform decision-making, allowing current operational planning strategies to be modelled and compared with the outputs of different scenarios. 
+\begin{itemize}
+    \item Extensions for what-if scenarios (alternative machine or system mixes, altered work shifts) to explore operational environment implications and trade-offs linked to occupational, mechanical, ecological, economic trade-offs. 
+    \item Nested within the broader appreciation that the computational approaches will allow us to explore what we haven’t before using this proposed combination of computational and quantitative measures. 
+    \item Exploring switching operational equipment over from buncher/skidder to harvester/forwarder. What are the cost analyses of different contractors changing their equipment roster over from one harvesting system to the next? How does this improve or not improve costs? 
+    \item Using this as a tool for exploring this decision tree as part of scenario analysis for innovative practices. 
+    \item Opportunity for testing different operational guidelines and best management practices prior to field implementation to better inform policy development. Making it more adaptive.
+    \item Can be used by a Canfor for scheduling of multiple operators and logging contractors or can be used by a single operator looking to test out and simulate operational planning decisions and changes without actually investing the capital required to make those changes
+\end{itemize}
+This is nested within a broader appreciation that the computational approaches will allow us to explore what we haven’t before using this proposed combination of computational and quantitative measures. 
+Exploring switching operational equipment over from buncher/skidder to harvester/forwarder. What are the cost analyses of different contractors changing their equipment roster over from one harvesting system to the next? How does this improve or not improve costs? Using this as a tool for exploring this decision tree as part of scenario analysis for innovative practices. 
+Opportunity for testing different operational guidelines and best management practices prior to field implementation to better inform policy development. Making it more adaptive.
+Sensitivity modelling. 
+\subsection{Multi-Objective Optimization}
+\begin{itemize}
+    \item Incorporating multiple objectives into the machine scheduling tool could allow for different objectives to be solved and their solutions to be compared so that people can see how these impact their final machine schedules. For example, comparing cost efficiency vs reduced carbon emissions scenarios may inform more holistic forest operational planning objectives as compared to the dominant economic objectives presented currently.
+    \item Pareto-optimal solutions
+    \item trade-off analysis
+    \item Expanding of the current productivity and cost integration components
+\end{itemize}
+\subsection{Global Testing and Validation}
+\begin{itemize}
+    \item Additional testing and validation using multiple case studies in different operational environments ranging from native and plantation forests, different terrains, etc. 
+    \item Scalability across spatial environments. 
+    \item Expansion outside of the BC context 
+\end{itemize}
+\subsection{Stochastic Expansion}
+\begin{itemize}
+    \item Trying out a broader range of stochastic testing to see impact on operational decision-making for forest operational planning. Embedding more stochastic elements into machine scheduling so that there is more buffer against uncertainty
+    \item Further integration of stochastic and probabilistic modelling techniques to explicitly represent operational uncertainty
+    \item Initial inclusions of Monte Carlo simulations. Expanding stochastic modelling approaches used
+    \item The smaller the operator, the more exposed they are to statistically fuzzy inventory data that they use in operational planning processes. The ability to quickly explore feasible alternatives (recourse) is critical.
+\end{itemize}
+\subsection{Graphical User Interface}
+\begin{itemize}
+    \item Recognized programming literacy gap within forestry and forest operational planning 
+    \item GUI could improve uptake and usage to go beyond academic scopes 
+\end{itemize}
+\subsection{Linkages within Operational Planning}
+\begin{itemize}
+    \item Connecting with log logistics and trucking planning or secondary transport planning
+    \item Complementary research with open-source trucking logistics models to test the impact of harvesting decisions on transportation and vice versa
+    \item For example, how does the spatial distribution of harvesting impact transportation costing or route scheduling? Inversely, additional studies could explore the impact of different trucking and fleet configurations (e.g. percent electric, payload limitations) on optimal harvest scheduling design.
+\end{itemize}
+\subsection{Linkages with Other Planning Levels}
+\begin{itemize}
+    \item Interoperability with other tools including strategic landscape forest estate modelling
+    \item Scalability across temporal range
+    \item Connecting operational and strategic decision-making levels, nesting decisions within the hierarchical forest management levels
+    \item \citet{beaudoin2007hierarch} for linkages between planning levels 
+\end{itemize}
+\subsection{Integration of Real-Time Operational Data}
+Productivity and cost are critical factors in operational planning and the expansion/integration of real-time operational data could have some great leads for this project to expand its operational feasibility. 
+\begin{itemize}
+    \item Productivity variability and accurate productivity values are currently static in the current model. The model may be better improved using advancements in real-time productivity tracking that can continuously update and refine model simulations. 
+    \item Integrating sensor data to adjust machine scheduling dynamically, responding to unplanned events like breakdowns or weather, gaining real-time data from telematics or IoT platforms
+    \begin{itemize}
+        \item Similar to \citep{keefe2022use} for connection to machine scheduling and real-time data, increased digitalization in forestry as a the future
+    \end{itemize}
+\end{itemize}
+\section{Final Remarks}
+It is the objective of this thesis project to provide proof-of-concept that accessible and open source modelling frameworks have a place in forest operational planning. The findings presented here illustrate how such a framework can support sustainable forest operations and we hope that this will inspire continued adoption of these transparent and open practices. 

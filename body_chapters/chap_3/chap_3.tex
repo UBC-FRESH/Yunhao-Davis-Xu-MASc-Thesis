@@ -1,0 +1,146 @@
+\chapter{Result}
+\section{outputs of the model}
+\paragraph{}
+This section will show the results of the model for each scenario:
+\item Number of stands selected for salvage harvesting
+    \begin{itemize}
+        \item Total number of harvested stands
+        \item Number of burned stands harvested
+        \item Number of unaffected stands harvested
+        \item Match rate
+    \end{itemize}
+
+    \item Spatial distribution of harvested stands
+    \begin{itemize}
+        \item Maps showing locations of selected stands
+        \item Distribution of harvested stands across the Williams Lake TSA
+        \item Spatial analysis of the selected/unselected zone
+    \end{itemize}
+
+    \item Harvest volume results
+    \begin{itemize}
+        \item Total harvested timber volume
+        \item Salvaged burned timber volume
+        \item Green harvest volume
+        \item Harvested volume by species
+        
+    \end{itemize}
+
+    \item Harvest sequencing results
+    \begin{itemize}
+        \item Whether burned stands were prioritized
+        \item Time period in which burned stands were harvested
+        \item Comparison between salvage harvesting timing and unaffected stand harvesting
+    \end{itemize}
+
+    \item Economic outputs
+    \begin{itemize}
+        \item Total revenue generated
+        \item Harvest cost by period
+        \item Transportation cost
+        \item Net economic return
+        \item Subsidy allocation across harvested stands
+    \end{itemize}
+     \item Fire severity effects
+    \begin{itemize}
+        \item Harvest preference among low, medium, and high severity burned stands
+        \item Relationship between fire severity and harvested volume
+    \end{itemize}
+
+    \item Operational characteristics
+    \begin{itemize}
+        \item Influence of slope on stand selection
+        \item Accessibility of harvested stands
+        \item Average distance to mills or transportation networks
+    \end{itemize}
+
+    \item Species composition results
+    \begin{itemize}
+        \item Dominant harvested species
+        \item Comparison of species harvested from burned and unaffected stands
+        \item Species-specific salvage harvesting trends
+    \end{itemize}
+\begin{table}[h]
+\centering
+\begin{tabular}{lccc}
+\hline
+ & \textbf{Scenario 1} & \textbf{Scenario 2} & \textbf{Scenario 3} \\
+\hline
+Offered (Principal) & 120 & 150 & 180 \\
+Selected (Agent)    & 95  & 110 & 140 \\
+Match Rate (\%)     & 79.2 & 73.3 & 77.8 \\
+a & 120 & 150 & 180 \\
+b & 95  & 110 & 140 \\
+c & 79.2 & 73.3 & 77.8 \\
+d & 60  & 85  & 100 \\
+e & 45  & 70  & 90 \\
+\hline
+\end{tabular}
+\caption{Scenario analysis of allocation outcomes}
+\end{table}
+
+
+\section{Scenario comparisons}
+\paragraph{}
+This section will compare and contrast the result of different scenarios:
+\item Scenario comparison results
+    \begin{itemize}
+        \item Effects of different policy levers 
+        \item Comparison of harvest volume among scenarios 
+        \item Comparison of total economic returns among scenarios
+    \end{itemize}
+
+\input{body_chapters/chap_2/piechart}
+\newpage
+\section{sensitivity analysis result}
+\paragraph{}
+This section will include a sensitivity analysis of the model
+\item Sensitivity analysis
+    \begin{itemize}
+        \item Sensitivity to stumpage rates
+        \item Sensitivity to operational cost
+        \item Sensitivity to timber degradation assumptions
+        \item Sensitivity to timber price
+        \item Sensitivity to total timber volume
+    \end{itemize}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    xbar,
+    xmin=-50, xmax=50,
+    width=12cm,
+    height=8cm,
+    bar width=6pt,
+    xlabel={Change in Output},
+    symbolic y coords={Variable A, Variable B, Variable C, Variable D},
+    ytick=data,
+    nodes near coords,
+    axis lines*=left,
+    enlarge y limits=0.25,
+]
+
+% LEFT SIDE (negative impact)
+\addplot+[xbar, fill=blue!40] coordinates {
+    (-20,Variable A)
+    (-10,Variable B)
+    (-35,Variable C)
+    (-5,Variable D)
+};
+
+% RIGHT SIDE (positive impact)
+\addplot+[xbar, fill=red!40] coordinates {
+    (30,Variable A)
+    (25,Variable B)
+    (15,Variable C)
+    (10,Variable D)
+};
+
+\legend{Low case, High case}
+
+\end{axis}
+\end{tikzpicture}
+\caption{Tornado sensitivity analysis}
+\end{figure}
+\paragraph{}
+This section will show the result of sensitivity analysis

@@ -1,0 +1,390 @@
+\chapter{Methods}
+
+\section{Study Area and Input Data}
+\subsection{Williams Lake TSA}
+\paragraph{}
+A case study approach based on controlled, semi-synthetic datasets from Williams Lake TSA was used to evaluate the performance of the model. The Williams Lake Timber Supply Area (TSA) is situated in the central Cariboo Region, within the Fraser Basin and Interior Plateau, bordered by the Coast Mountains to the west and the Cariboo Mountains to the east. The Williams Lake TSA is bounded by the Quesnel TSA to the north and the 100 Mile House and Lillooet TSAs to the south. The region exhibits diverse climate, terrain, and forest characteristics, which can be broadly categorized into three landscape types. The Chilcotin Plateau, located west of the Fraser River, is characterized by a relatively dry climate and is dominated by extensive lodgepole pine stands with some Douglas-fir, extending toward the Coast Mountains\citep{BCMoF_2024_WilliamsLakeTSA}. The central portion of the TSA, spanning both sides of the Fraser River, consists of mixed-species forests primarily composed of Douglas-fir and lodgepole pine, interspersed with open rangelands. In contrast, the eastern portion features a gradually rising plateau that transitions into the Cariboo Mountains and Quesnel Highlands, supporting forests of spruce, pine, western redcedar, western hemlock, and subalpine fir\citep{BCMoF_2024_WilliamsLakeTSA}.    
+\paragraph{}
+The preliminary land base classification summary reports a total Williams Lake TSA area of 4,933,635 ha. After accounting for land-base classifications and the expected reduction associated with future roads, the long-term timber harvesting land base (THLB) is estimated at 1,660,053 ha\citep{BCMoF_2024_WilliamsLakeTSA}. These figures define the spatial extent and long-term productive area considered in the present study. Williams Lake TSA was selected because it provides a particularly relevant case for studying post-wildfire salvage harvesting. The wildfire-management considerations identified in Table 1 of the data package indicate that the TSA was heavily affected by wildfires in 2017, 2018, 2021, and 2023, with wildfire damage expected to significantly affect medium-term timber supply. The same table also identifies ongoing wildfire-risk-reduction activities, including understory thinning and selection harvesting in the wildland--urban interface. This combination of repeated large-scale wildfire disturbance, anticipated timber-supply impacts, and active risk-reduction management creates a realistic and policy-relevant setting for evaluating salvage-harvesting decisions and government--industry interactions\citep{BCMoF_2024_WilliamsLakeTSA}.
+
+\subsection{Data Inputs and Pre-Processing}
+\paragraph{}
+The implemented pipeline uses the full Williams Lake Timber Supply Area (TSA29) as the study extent. Stand polygons are retained during data ingestion because they provide the source inventory and disturbance records; however, stands are not the final optimization units. The WS3 bridge aggregates the inventory into cohorts defined by TSA, management lane, analysis unit, stratum, yield curve, and age. The principal and agent linear programs then make decisions over these aggregate cohorts. This distinction is important because the current implementation does not use stand-level binary selection, a stand-count limit, or a spatial slope constraint.
+
+The input data consist of a full-TSA vegetation and disturbance table, a validated FEMIC/WS3 bridge, yield curves, fire-regime parameters, and a scenario-visible economic parameter set. The vegetation and disturbance table is represented by the WL\_VFSL input layer, which contains VRI attributes joined with same-year fire-severity information. The WS3 bridge is built from the FEMIC Woodstock files and provides the age, management, analysis-unit, stratum, and yield-curve information required for wood-supply scheduling. Fire risk is represented by the mean fire return interval (MFRI) of the BEC zone, and economic values are specified as model parameters rather than assigned as private stand-specific observations. Table~\ref{tab:input_data_sources} summarizes the sources used by the implemented pipeline.
+\begin{table}[h]
+\centering
+\caption{Input data sources used by the fresh-salvage pipeline}
+\label{tab:input_data_sources}
+\begin{tabular}{p{4.0cm} p{4.4cm} p{6.0cm}}
+\toprule
+\textbf{Input source} & \textbf{Role in the model} & \textbf{Main information used} \\
+\midrule
+WL\_VFSL polygon layer (VRI and fire-severity attributes) &
+Full-TSA inventory and disturbance input &
+Feature identifiers, polygon area, live volume, species codes and shares, BEC zone, development-type attributes, fire-severity rating, and burn-area fields. \\
+\addlinespace
+FADM Timber Supply Area layer &
+Study-area definition &
+TSA boundary used to identify the Williams Lake TSA29 population. \\
+\addlinespace
+FEMIC/WS3 bridge and Woodstock source tables &
+Wood-supply scheduling and cohort construction &
+Management lane (IFM), analysis unit, stratum, yield-curve identifier, inventory age, and area. \\
+\addlinespace
+VDYP/TIPSY yield curves &
+Standing-volume calculation &
+Yield by age and curve, used to calculate cohort standing volume in m$^3$. \\
+\addlinespace
+BEC-zone MFRI table &
+Annual wildfire risk &
+Mean fire return interval and annual burn probability, $R=1/\mathrm{MFRI}$. \\
+\addlinespace
+Calibrated economic parameter set &
+Principal and agent objective coefficients &
+Product prices, harvest and transport costs, stumpage rates, salvage subsidy, and burned-timber price discount. \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[h]
+\centering
+\caption{Principal input variables and their use in the model}
+\label{tab:principal_input_variables}
+\begin{tabular}{p{4.0cm} p{4.4cm} p{6.0cm}}
+\toprule
+\textbf{Variable} & \textbf{Unit or form} & \textbf{Use in the model} \\
+\midrule
+Stand area and cohort area & ha & Inventory aggregation and state transitions. \\
+\addlinespace
+Species code and BEC zone & categorical & Species grouping, development-type derivation, and MFRI assignment. \\
+\addlinespace
+Inventory age and yield-curve identifier & years and categorical & Yield-curve lookup and standing-volume calculation. \\
+\addlinespace
+Green standing volume & m$^3$ & Green AAC constraint, principal cashflow, and agent green-harvest margin. \\
+\addlinespace
+Burned-volume share and grade mix & fraction and m$^3$ & Initial salvage opportunity, burned-wood value, and salvage margin. \\
+\addlinespace
+Burn severity & categorical & Conversion of live volume to salvageable burned volume. \\
+\addlinespace
+Annual burn probability & fraction/year & Fire influx in the agent LP and annual fire simulation. \\
+\addlinespace
+Prices, costs, stumpage, and subsidy & \$/m$^3$ & Principal cashflow and discounted agent NPV. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{}
+The preprocessing procedure is summarized in Table~\ref{tab:preprocessing_steps}. Processing is performed at the data boundary and produces typed records, a validated WS3 bridge, and cohort tables used consistently by the principal LP, agent LP, and rolling-horizon simulator.
+
+\begin{table}[h]
+\centering
+\caption{Data pre-processing steps and resulting outputs}
+\label{tab:preprocessing_steps}
+\begin{tabular}{p{4.0cm} p{6.0cm} p{4.4cm}}
+\toprule
+\textbf{Step} & \textbf{Procedure} & \textbf{Output or control} \\
+\midrule
+1. Full-TSA selection &
+Retain all valid WL\_VFSL records within TSA29; the predecessor 11-landscape-unit subset filter is not applied. &
+246,957 retained stands. \\
+\addlinespace
+2. Severity normalization &
+Map Unburned, Low, Moderate, and High to burned fractions of 0, 0.30, 0.60, and 0.85. Normalize the source label ``Medium'' to ``Moderate'' and reject unmatched non-null labels. &
+Scenario-visible severity ladder and diagnostics. \\
+\addlinespace
+3. Coverage scaling &
+For rated stands, calculate $\min(1,\mathrm{SHAPE\_Area\_1}/\mathrm{FEATURE\_AREA\_SQM})$ and multiply it by the severity fraction and live volume. &
+Coverage-scaled burned volume; an upper-bound proxy rather than a true spatial intersection. \\
+\addlinespace
+4. Species and grade processing &
+Map VRI species codes to market groups, allocate green volume to grade buckets, and apply a downgrade-only burned-grade transition. &
+Conserved green and burned grade-volume columns. \\
+\addlinespace
+5. Development-type derivation &
+Construct the development-type key from leading species group and BEC zone, for example, \texttt{SPF\_SBPS}. &
+Development-type economics and fire-rate lookup key. \\
+\addlinespace
+6. WS3 bridge preparation &
+Drop the landscape-unit column, smash inventory ages to ten-year class midpoints, and aggregate area over the unique TSA, IFM, analysis-unit, stratum, curve, and age keys. &
+44,998 source rows reduced to 1,608 cohorts. \\
+\addlinespace
+7. Volume derivation &
+Multiply cohort area by the corresponding yield-curve volume at the cohort age, using interpolation and constant endpoint extension. &
+Cohort standing volume in m$^3$. \\
+\addlinespace
+8. Validation and manifests &
+Check age, area, curve, severity, and cohort-key validity; verify area conservation and record input, parameter, and solver provenance. &
+Fail-fast diagnostics and auditable run records. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{body_chapters/chap_2/parametertable}
+
+\newpage
+\paragraph{}
+The source inventory and fire-severity attributes are assembled into a full-TSA input table before optimization. Unlike the earlier ArcGIS description, the current \texttt{fresh-salvage} workflow does not calculate average slope from a DEM or use slope as a model input. The model instead uses the attributes required to derive development types, burned-volume shares, economic coefficients, and WS3 cohorts. The validated WS3 bridge is rebuilt at consumption time: the landscape-unit field is removed, ages are snapped to the 10-year midpoint lattice, and the FEMIC writer aggregates area over the remaining cohort keys. The written bridge is accepted only if the resulting cohort areas conserve the source area within the prescribed tolerance.
+
+The resulting cohort table is shared by the two optimization models. The principal model uses cohort green and burned volumes, cashflow, and expected fire-loss parameters to determine annual offer fractions. The agent model uses the same cohort standing volumes and development-type economics, together with the MFRI-derived burn rate, to determine green-harvest and salvage fractions. Within each annual timestep, the fire sequence is harvest, fire, salvage, and decay; unsalvaged burned inventory retains 85\% of its volume for the following year. This preprocessing arrangement ensures that the LP formulations and the rolling-horizon fire replay use the same cohort identities, volumes, and fire assumptions.
+
+
+\section{Modeling Framework}
+\paragraph{}
+Chapter 2 develops a two-stage, iterative rolling-horizon simulation of government–industry (principal-agent) interactions for wildfire salvage logging. The model incorporates wildfire-specific dynamics such as burn severity, annual fire risk, and the decay of unsalvaged burned inventory. It represents the full Williams Lake Timber Supply Area using aggregate cohorts rather than individual stands. At each decision epoch, the WS3 wood-supply model provides the period-1 harvest opportunity, the principal (government) chooses continuous offer fractions for the implemented annual window, and the agent (forest company) chooses continuous green-harvest and burned-wood salvage fractions within those offers. The resulting decisions are replayed through the annual fire dynamics, and the cohort inventory is transitioned before the next rolling-horizon step. The implemented window is 10 years with 1-year timesteps; the rolling-horizon engine repeats this process over successive decadal steps.
+\paragraph{}
+In this chapter, the principal-agent model is formulated as continuous linear programs solved with HiGHS. The principal's offer problem and the agent's response problem are separate LPs coupled through the annual offer fractions. Neither model uses binary variables, thresholding, or rounding of decision outputs. The principal selects offers subject to the annual allowable cut (AAC) and, when configured, an annual burned-volume limit. The agent responds by maximizing discounted net present value while respecting the principal's offers, annual fire dynamics, salvage feasibility, and a no-double-selling condition. Key performance indicators include discounted NPV, green and salvaged volume, burned-inventory dynamics, annual AAC use, and the number and volume of offers accepted by the agent.
+
+\subsection{Principal's Decision Mechanism}
+\paragraph{}
+The principal’s model represents the government’s decision to offer aggregate cohorts for green harvest and potential salvage. Let $c \in C$ index the aggregate cohorts and let $y \in Y$ index the annual years in the implemented window. A cohort is defined by its TSA, management lane, analysis unit, stratum, yield curve, and age. The principal does not make a binary stand-selection decision. Instead, it chooses a continuous offer fraction that represents the share of a cohort's available opportunity offered in each year. This formulation preserves partial decisions and is consistent with the aggregate WS3 schedule.
+\subsubsection{Decision Variable}
+\[
+o_{c,y} \in [0,1]
+\]
+where $o_{c,y}$ is the continuous fraction of cohort $c$ offered in year $y$.
+The offer-once condition ensures that a cohort is not offered repeatedly:
+\[
+\sum_{y \in Y} o_{c,y} \leq 1 \qquad \forall c \in C.
+\]
+
+\subsection{Other Parameters}
+
+\begin{table}[H]
+\centering
+\caption{Notation used in the principal's objective function}
+\begin{tabular}{lp{11cm}}
+\hline
+\textbf{Notation} & \textbf{Description} \\
+\hline
+
+$c \in C$ &
+Index of aggregate cohorts. \\
+
+$y \in Y$ &
+Index of annual years in the implemented window. \\
+
+$V^{green}_c$ & Green standing volume of cohort $c$ (m$^3$). \\
+$V^{burned}_c$ & Initial salvageable burned volume of cohort $c$ (m$^3$). \\
+$q_c$ & Principal cashflow per fully offered cohort, including stumpage and subsidy. \\
+$R_c$ & Annual burn probability for cohort $c$, equal to the configured rate $1/\mathrm{MFRI}$. \\
+$d$ & Annual retention fraction of unsalvaged burned volume (default $0.85$). \\
+$W_c$ & Burned-wood value used to calculate expected loss. \\
+$Z$ & Objective function value of the principal's model. \\
+
+\hline
+\end{tabular}
+\label{tab:principal_notation}
+\end{table}
+
+\subsection{Supporting Equations}
+
+The cumulative offer through year $y$ is defined by:
+\begin{equation}
+\bar{o}_{c,y} = \sum_{\tau \leq y} o_{c,\tau}.
+\end{equation}
+
+The principal's fully offered cashflow for cohort $c$ is:
+\begin{equation}
+q_c = V^{green}_c p^{green}_c
+    + V^{burned}_c p^{burned}_c
+    - V^{burned}_c \gamma,
+\end{equation}
+where $p^{green}_c$ and $p^{burned}_c$ are the cohort-specific stumpage values
+and $\gamma$ is the subsidy rate paid by the principal for burned wood.
+
+
+
+\subsection{Objective Function and Constraints}
+\subsubsection{Objective Function}
+The principal's model maximizes offered stumpage cashflow while accounting for
+the expected loss of burned-wood value when a cohort remains unoffered:
+
+\begin{equation}
+\max Z
+=
+\sum_{c \in C}\sum_{y \in Y}
+q_c o_{c,y}
+- R_c W_c(1-d^{y-1})(1-\bar{o}_{c,y})
+\end{equation}
+
+The objective function is therefore:
+
+\begin{equation}
+\max Z
+=
+\sum_{c \in C}\sum_{y \in Y}
+\left[
+q_c o_{c,y}
+- R_c W_c(1-d^{y-1})(1-\bar{o}_{c,y})
+\right]
+\end{equation}
+
+\subsubsection{Constraints}
+\paragraph{Offer bounds and offer-once condition}
+\[
+0 \leq o_{c,y} \leq 1 \qquad \forall c,y,
+\qquad
+\sum_{y \in Y} o_{c,y} \leq 1 \qquad \forall c.
+\]
+
+\paragraph{Annual green AAC constraint}
+
+\[
+\sum_{c \in C} V^{green}_c o_{c,y}
+\leq AAC^{green}_y
+\qquad \forall y
+\]
+
+\paragraph{Optional annual burned-volume constraint}
+
+\[
+\sum_{c \in C} V^{burned}_c o_{c,y}
+\leq AAC^{burned}_y
+\qquad \forall y.
+\]
+\subsection{Agent's Decision Mechanism}
+\paragraph{}
+The agent's model represents the operational response of forest companies to the principal's offers. For each cohort $c$ and year $y$, the agent chooses a continuous green-harvest fraction $H_{c,y}$ and a continuous burned-wood salvage fraction $S_{c,y}$. The agent maximizes discounted NPV. Harvested green volume is removed before that year's fire, while fire converts a fraction of the remaining live inventory into burned inventory. Only burned volume on hand can be salvaged, and unsalvaged burned volume is retained at rate $d$ for the following year.
+
+\subsubsection{Decision Variables}
+\[
+H_{c,y},S_{c,y} \in [0,1]
+\]
+where $H_{c,y}$ is the fraction harvested as green timber and $S_{c,y}$ is
+the fraction salvaged from burned inventory. Both are bounded by the principal's
+offer $o_{c,y}$.
+
+\subsubsection{Other Variables and Parameters}
+
+\begin{table}[H]
+\centering
+\caption{Notation used in the agent's model}
+\begin{tabular}{lp{11cm}}
+\hline
+\textbf{Notation} & \textbf{Description} \\
+\hline
+
+$C$ &
+Set of aggregate cohorts offered to the agent. \\
+
+$Y$ &
+Annual implementation horizon, where $Y=\{1,2,\dots,10\}$. \\
+
+$H_{c,y}$ & Green-harvest fraction of cohort $c$ in year $y$. \\
+$S_{c,y}$ & Burned-wood salvage fraction of cohort $c$ in year $y$. \\
+$V^{standing}_c$ & Initial standing volume of cohort $c$ used to convert normalized agent flows to m$^3$. \\
+$V_{c,y}$ & Live-volume fraction at the end of year $y$, normalized by $V^{standing}_c$. \\
+$B_{c,y}$ & Burned-inventory fraction at the end of year $y$, normalized by $V^{standing}_c$. \\
+$B_{c,0}$ & Burned-inventory fraction carried into the current rolling-horizon window. \\
+$R_c$ & Annual burn probability for cohort $c$. \\
+$d$ & Annual retention fraction of unsalvaged burned inventory. \\
+$m^{green}_c$ & Green-timber margin per m$^3$. \\
+$m^{salvage}_c$ & Salvage margin per m$^3$, including subsidy. \\
+$\delta_y$ & Discount factor in year $y$. \\
+$Z_A$ & Objective function value of the agent's model. \\
+
+\hline
+\end{tabular}
+\label{tab:agent_model_notation}
+\end{table}
+\subsubsection{Supporting Equations}
+The annual fire sequence is harvest, fire, salvage, and decay. For each cohort:
+\begin{align}
+E_{c,y} &= V_{c,y-1}-H_{c,y}, \\
+I_{c,y} &= R_c E_{c,y}, \\
+V_{c,y} &= V_{c,y-1}-H_{c,y}-I_{c,y}, \\
+S_{c,y} &\leq B_{c,y-1}+I_{c,y}, \\
+B_{c,y} &= d\left(B_{c,y-1}+I_{c,y}-S_{c,y}\right).
+\end{align}
+The LP uses $V_{c,0}=1$ as the normalized initial live-volume condition.
+The initial burned-inventory condition $B_{c,0}$ is supplied by the cohort
+state at the rolling-horizon boundary; it is zero only for a cohort with no
+burned inventory carried into the current window. Thus, all agent flow
+variables are normalized by the same cohort standing volume,
+$V^{standing}_c$.
+
+The green and salvage margins are:
+\begin{align}
+m^{green}_c &= p^{green}_c-c^{green}_c-k^{green}_c-s^{green}_c, \\
+m^{salvage}_c &= p^{burned}_c-c^{burned}_c-k^{burned}_c-s^{burned}_c+\gamma,
+\end{align}
+where $p$ is product price, $c$ is harvest cost, $k$ is transport cost,
+$s$ is stumpage, and $\gamma$ is the subsidy per m$^3$ actually salvaged.
+The subsidy therefore accrues to $S_{c,y}$, not to the offered fraction alone.
+
+
+
+\subsubsection{Objective Function}
+
+The agent's model maximizes discounted NPV across all cohorts and years:
+
+\begin{equation}
+\max Z_A
+=
+\sum_{c \in C}\sum_{y \in Y}
+\delta_y V^{standing}_c
+\left(m^{green}_c H_{c,y}+m^{salvage}_c S_{c,y}\right)
+\end{equation}
+
+\subsubsection{Constraints}
+\paragraph{Principal-offer coupling}
+\[
+0\leq H_{c,y}\leq o_{c,y},\qquad
+0\leq S_{c,y}\leq o_{c,y}
+\qquad \forall c,y.
+\]
+
+\paragraph{Fire and salvage dynamics}
+The equations above define the live and burned-inventory balance rows. In
+particular, salvage is feasible only from burned inventory currently on hand.
+
+\paragraph{No double selling}
+\[
+\sum_{y \in Y}H_{c,y}+\sum_{y \in Y}S_{c,y}\leq 1
+\qquad \forall c.
+\]
+
+\paragraph{Discounting}
+\[
+\delta_y=\frac{1}{(1+r)^y},
+\]
+where $r$ is the annual discount rate, set to 3\% by default.
+
+
+
+\subsection{Reproducibility and Availability}
+\paragraph{}
+All code, model formulations, data inputs, and computational outputs developed for this thesis will be made publicly available in an open-source repository to support transparency and reproducibility. The repository will include pre-processing scripts, optimization model files, scenario datasets, and solver configurations. A stable DOI (Digital Object Identifier) will be assigned to the repository of this study to ensure long-term accessibility and citation. Detailed documentation will be provided to enable other researchers to recreate the computational environment and reproduce the principal results. Public release of these materials is intended to facilitate independent verification, future methodological improvements, and broader application of the framework to wildfire salvage harvesting and forest policy analysis.
+
+\section{Experimental Design}
+The key assumptions of this study are as follows: the rolling-horizon engine operates on aggregate cohorts, wildfire risk is represented by a development-type annual burn probability, and decisions are implemented over a 10-year window with 1-year timesteps. At each iteration, WS3 is re-solved from the current cohort inventory, the principal and agent LPs are solved in sequence, and the implemented years are replayed through the annual fire dynamics. A structured algorithmic representation of the event sequence is provided in Algorithm 1 below.
+\begin{itemize}
+    \item Re-solve WS3 from the current cohort state using the configured planning horizon.
+    \item Compile the period-1 clear-cut volume and split it into annual green-volume ceilings.
+    \item Solve the principal LP to determine continuous annual offer fractions.
+    \item Solve the agent LP to determine continuous green-harvest and burned-wood salvage fractions.
+    \item Replay the implemented years using the order harvest, fire, salvage, and decay.
+    \item Transition surviving, harvested, salvaged, and burned-but-unsalvaged cohort area to the next state.
+    \item Repeat the rolling-horizon step until the configured number of steps is complete.
+\end{itemize}
+\paragraph{}
+The contract offering and execution stages are represented by two coupled optimization models. WS3 first determines the available period-1 harvest opportunity from the current cohort inventory. The principal LP then selects continuous offer fractions using the green AAC ceiling and any configured burned-volume ceiling. The agent LP receives these offers and chooses green-harvest and burned-wood salvage fractions to maximize discounted NPV. Its constraints include offer coupling, annual fire balances, salvage feasibility, and no double selling. The implemented years are replayed using the same fire equations as the agent LP, and the resulting cohort state is passed to the next rolling-horizon step. This structure represents changing inventory, annual fire risk, burned-inventory decay, and the economic effect of subsidies without binary variables or rule-based acceptance logic.
+\newpage
+\begin{algorithm}
+\caption{Sequence of the wildfire salvage model}
+\begin{algorithmic}[1]
+\State Initialize cohort state $S_0$
+\For{$k = 0, \ldots, K-1$}
+    \State $\texttt{ws3} \gets \texttt{solve\_ws3}(S_k)$\Comment{Re-solve schedule}
+    \State $A_k \gets \texttt{annual\_ceilings}(\texttt{ws3})$
+    \State $o_k \gets \texttt{solve\_principal}(S_k,A_k)$\Comment{Offer LP}
+    \State $(H_k,S_k^{salvage}) \gets \texttt{solve\_agent}(S_k,o_k)$\Comment{Agent LP}
+    \State $S_k' \gets \texttt{simulate\_fire}(S_k,H_k,S_k^{salvage})$
+    \State Record KPIs and run manifest
+    \State $S_{k+1} \gets \texttt{transition}(S_k')$
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\input{body_chapters/chap_2/flowchart}
+\newpage

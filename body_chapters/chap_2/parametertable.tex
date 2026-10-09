@@ -1,0 +1,49 @@
+\begin{table}[h]
+\centering
+\caption{Model parameters and default values used in the implemented pipeline}
+\label{tab:model_input_parameters}
+\begin{tabular}{p{4.2cm} p{3.2cm} p{7.0cm}}
+\toprule
+\textbf{Parameter} & \textbf{Default value} & \textbf{Description} \\
+\midrule
+Annual allowable cut (AAC) & 2,937,509 m$^3$/year &
+Annual green-volume ceiling used by the principal offer model. \\
+\addlinespace
+Planning timestep & 1 year &
+Time resolution of the principal LP, agent LP, and fire simulation. \\
+\addlinespace
+Implemented window & 10 years &
+Annual decision window implemented at each rolling-horizon step. \\
+\addlinespace
+WS3 planning horizon & 15 periods &
+Wood-supply schedule re-solved before each implemented rolling-horizon window. \\
+\addlinespace
+Discount rate & 3\%/year &
+Discount rate used in the agent's net-present-value objective. \\
+\addlinespace
+Burned-volume retention & 0.85/year &
+Fraction of unsalvaged burned inventory retained for the following year. \\
+\addlinespace
+Annual burn probability & $1/\mathrm{MFRI}$ &
+BEC-zone-specific wildfire probability used to generate annual fire influx. \\
+\addlinespace
+Green stumpage rate & 15 \$/m$^3$ &
+Default stumpage charge applied to green timber. \\
+\addlinespace
+Burned stumpage rate & 0.25 \$/m$^3$ &
+Default stumpage charge applied to burned timber. \\
+\addlinespace
+Green harvest and transport costs & 45 and 30 \$/m$^3$ &
+Default green harvesting and transport costs. \\
+\addlinespace
+Burned harvest and transport costs & 56 and 38 \$/m$^3$ &
+Default prompt-salvage harvesting and transport costs. \\
+\addlinespace
+Burned price discount & 0.65 &
+Multiplier applied to green product prices to obtain burned-timber prices. \\
+\addlinespace
+Default salvage subsidy & 3 \$/m$^3$ &
+Scenario-visible subsidy paid per cubic metre actually salvaged. \\
+\bottomrule
+\end{tabular}
+\end{table}

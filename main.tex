@@ -1,0 +1,175 @@
+% !TEX enableShellEscape = yes
+% (The above line makes atom-latex compile with -shell-escape for
+% minted, and is just ignored by other systems.)
+
+
+%====================================================
+% Please read the README.txt file first.
+%====================================================
+
+% Change the "masc" command to your degree title
+\documentclass[masc,oneside]{ubcthesis}
+
+% Some packages that are necessary and that may be useful. Be careful about removing any as it may cause some formatting errors.
+\usepackage[unicode=true,
+  linktocpage,
+  linkbordercolor={0.5 0.5 1},
+  citebordercolor={0.5 1 0.5},
+  linkcolor=blue]{hyperref}
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage{graphicx}
+\usepackage{afterpage}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{pgfplots}
+\usepackage[fleqn]{amsmath}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, fit}
+
+\tikzstyle{process} = [rectangle, rounded corners, minimum width=3.8cm, minimum height=1cm,
+                       text centered, draw=black, fill=blue!10]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+\usepackage{rotating}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[svgnames]{xcolor}
+\usepackage{colortbl}
+\newcommand{\myrowcolour}{\rowcolor[gray]{0.925}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage[round]{natbib}
+\usepackage{psfrag}
+\usepackage{parskip}
+\usepackage{tabularx}
+\usepackage{subcaption}
+\usepackage{adjustbox}
+% This package is for generating the dummy text you'll see on some pages.
+\usepackage{lipsum}
+
+% New command for the Examining Committee Page
+\newcommand{\committeeMember}[4]{#1, #2, #3\\\textit{#4}}
+
+%================================================
+% THESE COMMANDS ARE REQUIRED
+\def \theAuthor {Yunhao Xu}
+\def \theTitle {Modeling Salvage Harvesting After Wildfires: A Linear Bi-level Principal-agent Approach}
+% \def \theSubtitle {Thesis Subtitle, if applicable}
+\def \theDegree {Master of Applied Science} % remember to change the class at the top of this file in the \documentclass command
+\def \theProgramTitle {Forestry}
+\def \theCopyrightyear {2026}
+\def \theSubmitdate {April 2026}
+%================================================
+
+% These commands are optional.  The defaults are shown.  You only
+% need to include them if you need a different value
+\institution{The University Of British Columbia}
+
+\faculty{The Faculty of Graduate and Postdoctoral Studies}
+\institutionaddress{Vancouver}
+
+\previousdegree{B.S.F., The University of British Columbia, 2024}
+
+% These commands pass the above definitions to the class file to generate the title page
+\title{\theTitle}
+% \subtitle{\theSubtitle}
+\author{\theAuthor}
+\copyrightyear{\theCopyrightyear}
+\submitdate{\theSubmitdate}
+% \submitdate{\monthname\ \number\year} % The "\ " is required after
+                                      % \monthname to prevent the
+                                      % command from eating the space.
+\program{\theProgramTitle}
+
+% These commands make the page numbering consistent with G+PS 
+\renewcommand\thepart         {\Roman{part}}
+\renewcommand\thechapter      {\arabic{chapter}}
+\renewcommand\thesection      {\thechapter.\arabic{section}}
+\renewcommand\thesubsection   {\thesection.\arabic{subsection}}
+\renewcommand\thesubsubsection{\thesubsection.\arabic{subsubsection}}
+\renewcommand\theparagraph    {\thesubsubsection.\arabic{paragraph}}
+\renewcommand\thesubparagraph {\theparagraph.\arabic{subparagraph}}
+
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+
+
+
+% Here is an example of a "Program" environment defined with the
+% "float" package.  The list of programs will be stored in the file
+% ubcsample.lop and the numbering will start with the chapter
+% number.  The style will be "ruled".
+\floatstyle{ruled}
+\newfloat{Program}{htbp}{lop}[chapter]
+
+% Used only for sending to reviewers
+% \usepackage{setspace}
+% \onehalfspacing
+
+\begin{document}
+
+
+%% This starts numbering in Roman numerals as required for the thesis style and is mandatory.
+\frontmatter
+
+% This next section is for the admin pages. These commented lines exist to tell you what you need
+
+%%% The order of the following components should be preserved.  The order
+%%% listed here is the order currently required by FoGS:        \\
+%%% Title (Mandatory)                                           \\
+%%% Committee Page (Mandatory)                                  \\
+%%% Preface (Manditory if any collaborator contributions)       \\
+%%% Abstract (Mandatory)                                        \\
+%%% List of Contents, Tables, Figures, etc. (As appropriate)    \\
+%%% Acknowledgements (Optional)                                 \\
+%%% Dedication (Optional)                                       \\
+
+% Now 
+\maketitle                      %% Mandatory
+\include{admin_chapters/committee_page/committee_page} %% Very mandatory
+
+\begin{abstract}                %% Mandatory -  maximum 350 words
+This thesis describes an open-source modelling framework for forest operational planning. The forest operational planning problem is well researched and tackled from many different perspectives, methods and in many geographic regions and operational environments. However, the answers given to this problem have not been written to be reproducible. Written in Python programming language, the proposed modelling framework maintains open-source availability and accessibility with the goal of amplifying reproducibility and open innovation in forest operational planning. For both the framework and model presented, the design considerations are carefully outlined and explained. Practical applications and implications of the open-source modelling framework are discussed. 
+\end{abstract}
+
+% These statements generate the rest of the admin pages
+\include{admin_chapters/lay_summary/lay_summary}    %% Mandatory
+\include{admin_chapters/preface/preface}            %% Mandatory
+\tableofcontents                %% Mandatory
+\listoftables                   %% Mandatory if thesis has tables
+\listoffigures                  %% Mandatory if thesis has figures
+\include{admin_chapters/list_of_abbreviations/list_of_abbreviations}    %% Optional
+\include{admin_chapters/list_of_symbols/list_of_symbols}                %% Optional
+\include{admin_chapters/acknowledgements/acknowledgements}              %% Optional
+\include{admin_chapters/dedication/dedication} %% Optional
+
+% Switch the numbering to arabic
+\mainmatter
+% THIS IS THE MAIN BODY OF YOUR THESIS. 
+% Add new chapters as you see fit. It will be useful to retain the structure already defined in the body_chapters folder.You will have to manually add and remove \include statements like these as you add and remove chapters.
+
+\include{body_chapters/chap_1/chap_1}
+\include{body_chapters/chap_2/chap_2}
+\include{body_chapters/chap_3/chap_3}
+\include{body_chapters/chap_4/chap_4}
+\include{body_chapters/chap_5/chap_5}
+
+% Insert the bibliography
+\bibliographystyle{plainnat}
+\bibliography{sample_bib} % 
+
+% ========================================
+% APPENDICES
+% ========================================
+\appendix
+% Add as many of the following statements as you need. 
+\include{body_chapters/chap_a1/chap_a1}
+\include{body_chapters/chap_a2/chap_a2}
+
+
+
+\end{document}
