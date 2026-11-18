@@ -4,7 +4,41 @@
 \def\arraystretch{1.5}
 % The longtable environment allows the table to span multiple pages
 \begin{longtable}[l]{l l}
-    $\sum$ & summation\\
+    \multicolumn{2}{l}{\textbf{Sets and indices}} \\
+    $c \in C$ & Cohort index and set of aggregate cohorts \\
+    $y \in Y$ & Annual implementation-period index and set \\
+    \addlinespace
+    \multicolumn{2}{l}{\textbf{Decision variables and state variables}} \\
+    $o_{c,y}$ & Principal offer fraction for cohort $c$ in year $y$ \\
+    $\bar{o}_{c,y}$ & Cumulative offer fraction through year $y$ \\
+    $H_{c,y}$ & Agent green-harvest fraction \\
+    $S_{c,y}$ & Agent burned-wood salvage fraction \\
+    $V_{c,y}$ & End-of-year live-volume fraction \\
+    $B_{c,y}$ & End-of-year burned-inventory fraction \\
+    $E_{c,y}$ & Live-volume fraction after green harvest and before fire \\
+    $I_{c,y}$ & Annual fire influx, expressed as a volume fraction \\
+    \addlinespace
+    \multicolumn{2}{l}{\textbf{Parameters and objective values}} \\
+    $V^{green}_c$ & Green standing volume of cohort $c$ \\
+    $V^{burned}_c$ & Initial salvageable burned volume of cohort $c$ \\
+    $V^{standing}_c$ & Initial standing volume used to scale agent flows \\
+    $q_c$ & Principal cashflow coefficient for a fully offered cohort \\
+    $R_c$ & Annual burn probability for cohort $c$ \\
+    $d$ & Annual retention fraction of unsalvaged burned inventory \\
+    $W_c$ & Burned-wood value used in the principal's expected-loss term \\
+    $p^{green}_c, p^{burned}_c$ & Green and burned product prices \\
+    $c^{green}_c, c^{burned}_c$ & Green-harvest and salvage costs \\
+    $k^{green}_c, k^{burned}_c$ & Green and burned transport costs \\
+    $s^{green}, s^{burned}$ & Common green and burned stumpage rates \\
+    $\gamma$ & Salvage subsidy per cubic metre actually salvaged \\
+    $m^{green}_c, m^{salvage}_c$ & Green-harvest and salvage margins \\
+    $r$ & Annual discount rate \\
+    $\delta_y$ & Discount factor for year $y$ \\
+    $Z$ & Principal offer-stage objective value \\
+    $Z_A$ & Agent discounted net-present-value objective \\
+    \addlinespace
+    \multicolumn{2}{l}{\textbf{Mathematical operators}} \\
+    $\sum$ & Summation \\
 \end{longtable}
 % Reset spacing to default
 \def\arraystretch{1}

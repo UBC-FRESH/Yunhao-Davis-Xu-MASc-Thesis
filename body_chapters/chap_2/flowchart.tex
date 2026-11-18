@@ -1,5 +1,5 @@
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[
     node distance=0.97cm,
@@ -10,10 +10,10 @@
 %========================
 % Inputs (left side)
 %========================
-\node (Ain) [process] {Inventory \& Roads};
-\node (Bin) [process, below=of Ain] {Fire Perimeters \& Severity};
-\node (Cin) [process, below=of Bin] {Salvageability \& Grade Transitions};
-\node (Din) [process, below=of Cin] {Prices / Costs \& Stumpage};
+\node (Ain) [process] {Full-TSA Inventory};
+\node (Bin) [process, below=of Ain] {Burn Severity \& Coverage};
+\node (Cin) [process, below=of Bin] {WS3 Bridge \& Yield Curves};
+\node (Din) [process, below=of Cin] {Fire Rates \& Economics};
 
 % State assembler
 \node (S) [process, right=4cm of Bin] {State Assembler $S_t$};
@@ -27,15 +27,13 @@
 %========================
 % Rolling horizon
 %========================
-\node (P1) [process, below=of S] {ws3 Pre-fire Plan};
-\node (C1) [process, below=of P1] {Pre-fire Contract Design (Stage 1)};
-\node (E1) [process, below=of C1] {Pre-fire Agent Executes (Rule-based Stage 2)};
-\node (F)  [process, below=of E1] {Fire Realization in $[t, t+\Delta]$};
-
-\node (P2) [process, below=of F] {Optional ws3 Post-fire Problem};
-\node (C2) [process, below=of P2] {Post-fire Contract Design (Stage 1)};
-\node (E2) [process, below=of C2] {Post-fire Agent Executes (Rule-based Stage 2)};
-\node (Snext) [process, below=of E2] {Roll Horizon to $S_{t+1}$};
+\node (P1) [process, below=of S] {WS3 Optimization\\15-period look-ahead};
+\node (C1) [process, below=of P1] {Annual Green Ceilings\\from WS3 period 1};
+\node (E1) [process, below=of C1] {Principal HiGHS LP\\continuous offers};
+\node (F)  [process, below=of E1] {Agent HiGHS LP\\green harvest + salvage};
+\node (P2) [process, below=of F] {Annual Fire Replay};
+\node (C2) [process, below=of P2] {Cohort Transition\\state update};
+\node (Snext) [process, below=of C2] {Roll Horizon to $S_{t+1}$\\repeat for 10 steps};
 
 % Flow arrows
 \draw [arrow] (S) -- (P1);
@@ -44,11 +42,7 @@
 \draw [arrow] (E1) -- (F);
 \draw [arrow] (F) -- (P2);
 \draw [arrow] (P2) -- (C2);
-\draw [arrow] (C2) -- (E2);
-\draw [arrow] (E2) -- (Snext);
-
-% optional side transition
-\draw [arrow] (F.east) -- ++(1,0) |- (C2.east);
+\draw [arrow] (C2) -- (Snext);
 
 %========================
 % Rolling horizon box
@@ -57,13 +51,13 @@
     draw=black,
     thick,
     dashed,
-    fit=(P1)(E2),
+    fit=(P1)(Snext),
     inner sep=0.5cm,
     label={[xshift=2.5cm, yshift=-0.15cm]above:Rolling Horizon (per $t$)}
 ] {};
 
 \end{tikzpicture}
 
-\caption{Overview of the Wildfire Salvage Model}
+\caption{Implemented rolling-horizon pipeline. WS3 is re-optimized from the current cohort state at each decadal step; the principal and agent HiGHS LPs determine offers and realized actions, followed by annual fire replay and cohort transition.}
 \label{fig:wildfire_model}
 \end{figure}

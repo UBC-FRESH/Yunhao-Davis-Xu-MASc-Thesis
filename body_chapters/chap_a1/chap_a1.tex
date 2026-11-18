@@ -1,22 +1,16 @@
-\chapter{Sentences I May Want To Use Later}
-Across planning levels, forest management has shown a documented shift from timber-oriented decision-making to more holistic planning that explicitly incorporate a broader range of social, economic and environmental values \citep{weintraub1996new}. 
-
-Scheduling problems in forestry share similar structures with flow-shop and job-shop scheduling problems studied in other resource-extraction sectors like mining \citep{aastrand2018scheduling}. In addition, other sectors provide useful approaches for integrating uncertainty across operational and tactical levels \citep{song2015approach}. These parallels suggest opportunities to adapt and extend established scheduling frameworks to FOP, provided that they can accommodate the unique spatial and operational characteristics in forestry. Drawing on other sectors that also have dynamic operating conditions and high uncertainty, there are opportunities to apply these methods and approaches to forest operational planning. In forest operational planning, there are many sources of uncertainty. 
-
-Referring back to \citet{ba2016models}'s definition, operational decisions involve defining the order of activities as well as their start and end times. Depending on the harvest system used, there is a well-defined sequence of operations required to transform standing trees into logs that can be transported to processing facilities. This can be translated into models using precedence constraints that ensure downstream activities cannot occur before prerequisite operations are completed, as seen in \citet{arora2023}, where the model includes constraints that make sure that volume cannot be primary transported as a log before a tree is felled to become a log. Additional timing decisions may include restrictions on when harvesting can begin in a block to avoid seasonal access restrictions or the coordination of machine deployment with the completion of road construction, as seen in citation. 
-
-In this research, we tackle the small section of the forest operational planning problem that includes machine scheduling. Machine scheduling refers to the assignment of equipment to specific blocks, tasks and time periods in a way that is operationally feasible, aligns with longer-term plans, and is workable for operators and crews on the ground. These assignments are dependent on the operational environment and are shaped by user objectives, production targets and a range of regulatory, safety and environmental considerations. Machine scheduling decisions are also subject to a variety of constraints including:
-
-\begin{itemize}
-    \item Uncertainty
-    \item Mobilization costs
-    \item Production requirements (even-flow)
-    \item Resource constraints
-    \item Factors that affect machine type (terrain, piece size)
-    \item Timing (wildfire scheduling, precedence, the five seasons)
-    \item Not a constraint but I do mention the regulatory, safety and enviro constraints earlier without inclduing them int he contsraint list so I shouldn't do that prob
-\end{itemize}
-
-Over the past decades, machine scheduling models have evolved with increases in computing power and data capability, but at the core remain site-specific with little adaptability built in to apply the built models to be used with other similar objectives, constraints or in different operational environments. The increasing level of complexity paired with the above advancements in technology that this adaptability should be more accessible than ever. 
-
-A simple example of operational complexity that these planning tools need to manage for is the impact that road conditions and weather forecasts have on the day-to-day feasibility of a forest operation plan. Different models and tools account for uncertainty differently, whether through explicit recognition or post-processing inclusion if they are not included in the modelling. As operational environments become more and more complex, the need for sophisticated planning tools that can support decision-makers becomes increasingly critical. 
+\chapter{Reproducibility and Availability}
+\label{app:reproducibility}
+\paragraph{}
+The source code, scenario configurations, model formulations, tests, and
+documentation used in this thesis are available through the
+\texttt{fresh-salvage} GitHub repository:
+\url{https://github.com/UBC-FRESH/fresh-salvage}. The repository documents the
+software dependencies, preprocessing workflow, WS3 bridge construction,
+optimization models, and procedures used to generate the reported outputs. A
+detailed introduction to the model and its workflow is available at
+\url{https://ubc-fresh.github.io/fresh-salvage/}. The reproducibility materials include run manifests that record the effective
+configuration, solver status, objective values, harvest and salvage volumes,
+and output paths for each completed scenario. These records allow the reported
+results to be traced to their input data, parameter settings, and computational
+procedure. Access to external inventory and WS3/FEMIC source inputs remains
+subject to the applicable data-access conditions.

@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering
+\caption{Configuration and total-outcome comparison between the rolling-horizon and single-pass models}
+\label{tab:scenario3_total_comparison}
+\begin{tabular}{p{5.0cm} p{4.2cm} p{4.2cm}}
+\toprule
+\textbf{Parameter or outcome} & \textbf{Rolling horizon} & \textbf{Single pass} \\
+\midrule
+Planning strategy & Re-solved at each 10-year step & Solved once at the beginning \\
+Simulation horizon & 100 years & 100 years \\
+WS3 planning horizon & 15 periods at each step & 15 periods at the initial solve \\
+Cohort-state updating & Updated and passed to the next WS3 solve & Replayed over the full horizon without rolling re-solves \\
+Burned-inventory boundary & Reset at each 10-year rolling boundary & Reset at each 10-year boundary \\
+Annual burn-inventory decay & 0.85 retention rate & 0.85 retention rate \\
+Subsidy rate & \$24.10/m$^3$ & \$24.10/m$^3$ \\
+Burned-timber price discount & 0.65 & 0.65 \\
+Green harvest (m$^3$) & 36,213,824 & 33,901,969 \\
+Burned-wood salvage (m$^3$) & 274,670 & 243,739 \\
+Reported principal objective (\$ million) & 451.31 & 398.61 \\
+Adjusted principal objective (\$ million) & 455.43 & 402.27 \\
+Agent objective (\$ million) & 407.38 & 382.34 \\
+\bottomrule
+\end{tabular}
+\end{table}

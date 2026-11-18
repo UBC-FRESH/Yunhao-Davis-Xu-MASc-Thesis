@@ -1,0 +1,84 @@
+\begin{figure}
+\begin{center}
+\noindent\hspace*{-2cm}
+\begin{tikzpicture}[>=Stealth, thick, font=\small, x=0.6cm]
+
+% Parameters
+\def\T{30} % displayed time range (years)
+\def\N{10} % number of iterations
+\def\dy{1.0} % vertical spacing
+\def\horizon{15} % WS3 look-ahead periods (schematic)
+\def\executed{1} % implemented window in years
+\def\labelx{-1} % Iter标签竖直对齐的x坐标
+
+% Center shift for bars
+\pgfmathsetmacro{\totalwidth}{\T} 
+\pgfmathsetmacro{\barshift}{-0.5*\totalwidth+5.5} 
+
+% Title
+\node[font=\bfseries, align=center, black] at (0.5, \N*\dy + 1.2)
+    {Rolling Horizon Structure\\(10-year implemented windows; 15-period WS3 look-ahead)};
+
+% Time axis
+\draw[->] (\barshift,0) -- (\barshift+\T+-5,0);
+\foreach \x in {0,...,25}{
+  \draw (\barshift+\x,0.1) -- (\barshift+\x,-0.1) node[below]{\x};
+}
+\node[below, font=\small] at (1.5, -0.8) {Period (10 years)};
+
+% Iterations
+% Iterations
+\foreach \i in {1,...,10}{
+  \pgfmathsetmacro{\start}{\barshift+(\i-1)}
+  \pgfmathsetmacro{\end}{\start+\horizon}
+  \pgfmathsetmacro{\y}{(\N-\i)*\dy + 0.4}
+
+  % WS3 planning horizon in blue
+  \draw[fill=blue!10, draw=blue!60, rounded corners=2pt]
+      (\start,\y) rectangle (\end,\y+0.4);
+
+  % Implemented ten-year window in gray
+  \draw[fill=gray!50, draw=gray!80, rounded corners=2pt]
+      (\start,\y) rectangle (\start+\executed,\y+0.4);
+
+  % Iter label
+  \ifnum\i=10
+    \node[anchor=east, black] at (\labelx-9.78, \y+0.2) {Iter \i};
+  \else
+    \node[anchor=east, black] at (\labelx-10, \y+0.2) {Iter \i};
+  \fi
+
+  % Downward arrow and dependency block
+  \ifnum\i<10
+    \pgfmathsetmacro{\arrowx}{\start+0.5*\executed}
+    \pgfmathsetmacro{\arrowy}{\y}
+    \pgfmathsetmacro{\nexty}{(\N-(\i+1))*\dy+0.4+0.2} 
+    \draw[->, thick] (\arrowx,\arrowy) -- (\arrowx,\nexty);
+
+    \draw[fill=orange!40, draw=orange!70, rounded corners=1pt]
+        (\arrowx-0.5*\executed,\nexty-0.2) rectangle (\arrowx+0.5*\executed,\nexty+0.2);
+  \fi
+}
+\begin{scope}[shift={(\barshift+\T-12, \N*\dy-0.8)}] % 控制legend位置
+  % Gray: executed year
+  \draw[fill=gray!50, draw=gray!80, rounded corners=2pt] (0,0) rectangle (0.5,0.4);
+  \node[right=0.2cm] at (0.5,0.2) {Implemented first WS3 period};
+
+  % Blue: planning horizon
+  \draw[fill=blue!10, draw=blue!60, rounded corners=2pt] (0,-1.2) rectangle (0.5,-0.8);
+  \node[right=0.2cm] at (0.5,-1) {WS3 look-ahead (15 periods)};
+
+  % Orange: dependency block
+  \draw[fill=orange!40, draw=orange!70, rounded corners=2pt] (0,-0.6) rectangle (0.5,-0.2);
+  \node[right=0.2cm] at (0.5,-0.4) {Executed result};
+\end{scope}
+\end{tikzpicture}
+\captionsetup{
+    margin={0.5cm,0cm},
+    justification=justified,
+    singlelinecheck=false
+}
+\caption{Rolling-horizon structure used by the implemented TSA29 pipeline. WS3 is re-solved from the current cohort state at every step; only the first WS3 period, representing the following 10-year implementation window, is passed to the economic models. Fire dynamics and cohort transitions then update the state before the next re-solution.}
+\label{fig:rolling_horizon_structure}
+\end{center}
+\end{figure}

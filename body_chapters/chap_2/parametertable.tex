@@ -1,11 +1,17 @@
-\begin{table}[h]
-\centering
+\begin{longtable}{p{3.3cm} p{2.7cm} p{6.5cm}}
 \caption{Model parameters and default values used in the implemented pipeline}
-\label{tab:model_input_parameters}
-\begin{tabular}{p{4.2cm} p{3.2cm} p{7.0cm}}
+\label{tab:model_input_parameters} \\
 \toprule
 \textbf{Parameter} & \textbf{Default value} & \textbf{Description} \\
 \midrule
+\endfirsthead
+\caption[]{Model parameters and default values used in the implemented pipeline (continued)} \\
+\toprule
+\textbf{Parameter} & \textbf{Default value} & \textbf{Description} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
 Annual allowable cut (AAC) & 2,937,509 m$^3$/year &
 Annual green-volume ceiling used by the principal offer model. \\
 \addlinespace
@@ -14,6 +20,15 @@ Time resolution of the principal LP, agent LP, and fire simulation. \\
 \addlinespace
 Implemented window & 10 years &
 Annual decision window implemented at each rolling-horizon step. \\
+\addlinespace
+Total simulation horizon & 100 years (10 steps) &
+Total implementation period and number of successive rolling-horizon steps in the baseline experiment. \\
+\addlinespace
+Agent offer input & Principal offer table; default fraction 1.0 &
+Annual authorization limits $o_{c,y}$ supplied by the principal and applied separately to green-harvest and salvage responses; when no offer table is supplied, every cohort-year is fully offered. \\
+\addlinespace
+Agent LP initial burned inventory & 0 &
+Initial value $B_{c,0}$ used by the agent LP at the start of each rolling-horizon window. Unsalvaged burned material resets to regeneration at the window boundary. \\
 \addlinespace
 WS3 planning horizon & 15 periods &
 Wood-supply schedule re-solved before each implemented rolling-horizon window. \\
@@ -26,6 +41,15 @@ Fraction of unsalvaged burned inventory retained for the following year. \\
 \addlinespace
 Annual burn probability & $1/\mathrm{MFRI}$ &
 BEC-zone-specific wildfire probability used to generate annual fire influx. \\
+\addlinespace
+Burn-rate multiplier & 1.0  &
+Scenario multiplier applied to the MFRI-derived annual burn probability. \\
+\addlinespace
+Product prices & Scenario-dependent &
+Green and burned product prices used in the agent's green-harvest and salvage margins. \\
+\addlinespace
+Annual grade mix and burned prices & Cohort/year-specific, derived &
+Predetermined grade composition and corresponding burned-product prices used in the annual salvage margin. \\
 \addlinespace
 Green stumpage rate & 15 \$/m$^3$ &
 Default stumpage charge applied to green timber. \\
@@ -42,8 +66,9 @@ Default prompt-salvage harvesting and transport costs. \\
 Burned price discount & 0.65 &
 Multiplier applied to green product prices to obtain burned-timber prices. \\
 \addlinespace
-Default salvage subsidy & 3 \$/m$^3$ &
-Scenario-visible subsidy paid per cubic metre actually salvaged. \\
-\bottomrule
-\end{tabular}
-\end{table}
+Expected burned-wood value ($W_c$) & Cohort-specific, derived &
+Burned-wood value used by the principal to calculate expected loss from remaining unoffered inventory. \\
+\addlinespace
+Cohort standing volume ($V^{standing}_c$) & Cohort-specific, derived &
+Initial live volume used to convert the agent's normalized flow fractions into cubic metres. \\
+\end{longtable}

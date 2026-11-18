@@ -1,0 +1,85 @@
+\clearpage
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[xshift=-0.5cm]
+\begin{axis}[
+    title={Green-harvest volume by subsidy level},
+    xlabel={Salvage subsidy (\$/m$^3$)},
+    ylabel={Green-harvest volume (m$^3$)},
+    width=0.95\textwidth, height=7.5cm,
+    title style={font=\bfseries, xshift=-1cm}, xlabel style={xshift=-1cm}, ylabel style={xshift=-0.5cm},
+    xmin=23.5, xmax=60.5, ymin=0, grid=major, scaled y ticks=false, ytick distance=5000000,
+    yticklabel style={font=\scriptsize, /pgf/number format/fixed, /pgf/number format/1000 sep={,}},
+    xtick distance=5,
+]
+\addplot+[blue, thick, no markers] table [x=subsidy, y=green_harvest, col sep=comma]
+    {body_chapters/chap_3/objective_values.csv};
+\end{axis}
+\end{tikzpicture}
+\caption{Green-harvest volume across the tested subsidy levels.}
+\label{fig:green_harvest_subsidy}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[xshift=-0.5cm]
+\begin{axis}[
+    title={Agent objective value by subsidy level},
+    xlabel={Salvage subsidy (\$/m$^3$)}, ylabel={Agent objective value (\$)},
+    width=0.95\textwidth, height=7.5cm,
+    title style={font=\bfseries, xshift=-1cm}, xlabel style={xshift=-1cm}, ylabel style={xshift=-0.5cm},
+    xmin=23.5, xmax=60.5, ymin=400000000, ymax=421000000, grid=major, scaled y ticks=false,
+    ytick={400000000,403000000,406000000,409000000,412000000,415000000,418000000,421000000},
+    yticklabel style={font=\scriptsize, /pgf/number format/fixed, /pgf/number format/1000 sep={,}},
+    xtick distance=5,
+]
+\addplot+[blue, thick, no markers] table [x=subsidy, y=agent_objective, col sep=comma]
+    {body_chapters/chap_3/objective_values.csv};
+\end{axis}
+\end{tikzpicture}
+\caption{Agent discounted objective value across the tested subsidy levels. }
+\label{fig:agent_objective_subsidy}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[xshift=-0.5cm]
+\begin{axis}[
+    title={Unadjusted principal objective by subsidy level},
+    xlabel={Salvage subsidy (\$/m$^3$)}, ylabel={Unadjusted principal objective (\$)},
+    width=0.95\textwidth, height=7.5cm,
+    title style={font=\bfseries, xshift=-1cm}, xlabel style={xshift=-1cm}, ylabel style={xshift=-0.5cm},
+    xmin=23.5, xmax=60.5, ymin=415000000, ymax=455000000, grid=major, scaled y ticks=false,
+    ytick={415000000,420000000,425000000,430000000,435000000,440000000,445000000,450000000,455000000},
+    yticklabel style={font=\scriptsize, /pgf/number format/fixed, /pgf/number format/1000 sep={,}},
+    xtick distance=5,
+]
+\addplot+[blue, thick, no markers] table [x=subsidy, y=principal_unadjusted, col sep=comma]
+    {body_chapters/chap_3/objective_values.csv};
+\end{axis}
+\end{tikzpicture}
+\caption{Unadjusted principal objective across the tested subsidy levels.}
+\label{fig:principal_unadjusted_subsidy}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[xshift=-0.5cm]
+\begin{axis}[
+    title={Adjusted principal objective by subsidy level},
+    xlabel={Salvage subsidy (\$/m$^3$)}, ylabel={Adjusted principal objective (\$)},
+    width=0.95\textwidth, height=7.5cm,
+    title style={font=\bfseries, xshift=-1cm}, xlabel style={xshift=-1cm}, ylabel style={xshift=-0.5cm},
+    xmin=23.5, xmax=60.5, ymin=440000000, ymax=460000000, grid=major, scaled y ticks=false,
+    ytick={440000000,443000000,446000000,449000000,452000000,455000000,458000000,460000000},
+    yticklabel style={font=\scriptsize, /pgf/number format/fixed, /pgf/number format/1000 sep={,}},
+    xtick distance=5,
+]
+\addplot+[blue, thick, no markers] table [x=subsidy, y=principal_adjusted, col sep=comma]
+    {body_chapters/chap_3/objective_values.csv};
+\end{axis}
+\end{tikzpicture}
+\caption{Adjusted principal objective across the tested subsidy levels.}
+\label{fig:principal_adjusted_subsidy}
+\end{figure}
