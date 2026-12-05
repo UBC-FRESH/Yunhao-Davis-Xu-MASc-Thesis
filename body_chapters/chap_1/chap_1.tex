@@ -132,20 +132,19 @@ The formulations, code, and datasets developed in this study will be made open s
 
 \subsection{Research topic}
 \paragraph{}
-Wildfires are an increasingly dominant disturbance agent in BC, reshaping forest landscapes, threatening timber supply, and creating difficult management trade-offs\citep{parisien2023abrupt, DANIELS20251}. Given the complex challenges in the post-fire salvage harvesting problem and to address the existing research gap, this study is motivated by the need to design an effective, practical, and strategic decision-support tool for post-fire salvage harvesting in BC. At its core, this study recognizes that resolving the incentive problem, when the treatment balances are negative for forest companies in the post-fire salvage harvesting context, requires explicitly modeling the differing incentives and constraints of BC government and forest companies. The study will apply a principal-agent approach. In the first stage, the principal (the Government of BC) selects stands to offer for harvesting with the objective of maximizing net cash flow from stumpage revenues, net of subsidies provided for burned wood, while minimizing the value loss caused by the decay of fire-damaged timber. In the second stage, the agent (the forest company) selects the profitable stands from those offered by the principal with the objective of maximizing its profit. By representing these hierarchical decision-making processes, this research seeks to align operational schedules while maintaining economic viability for industries. In contrast to previous studies that have primarily examined the ecological impacts or short-term recovery of salvage harvesting following wildfires, this study adopts a more operational approach, optimizing salvage harvesting schedules, operational subsidies, and inventory management to balance ecological and economic objectives in the post-fire context.
+Wildfires are an increasingly dominant disturbance agent in BC, reshaping forest landscapes, threatening timber supply, and creating difficult management trade-offs\citep{parisien2023abrupt, DANIELS20251}. Given the complex challenges in the post-fire salvage harvesting problem and to address the existing research gap, this study is motivated by the need to design an effective, practical, and strategic decision-support tool for post-fire salvage harvesting in BC. At its core, this study recognizes that resolving the incentive problem, when treatment balances are negative for forest companies, requires explicitly modeling the differing incentives and constraints of the BC government and forest companies. The study represents these decisions sequentially: the government selects harvesting offers using stumpage revenues, subsidy costs, and expected burned-wood loss; after which companies select profitable green-harvest and salvage responses within those offers. This framework therefore examines both public recovery objectives and private operating profitability. In contrast to previous studies that have primarily examined the ecological impacts or short-term recovery of salvage harvesting following wildfires, this study adopts a more operational approach, optimizing salvage harvesting schedules, operational subsidies, and inventory management to balance ecological and economic objectives in the post-fire context.
 
 \subsection{Research Questions}
 \paragraph{}
 Through the development and validation of this model, this research aims to explore the central problem:
 \paragraph{}
-\textbf{How can a principal–agent optimization framework be developed to determine the optimal subsidy and timber supply schedule for post-wildfire salvage harvesting in British Columbia?}
+\textbf{How do government offers, company responses, subsidy payments, and planning architecture shape post-wildfire salvage harvesting outcomes in British Columbia?}
 \paragraph{}
-The study is structured into the following three subquestions to address this central
-question.
+The study is structured into the following three questions:
 \begin{itemize}
-\item How does the level of subsidy affect the agent’s salvage harvesting behavior and which subsidy level yields the maximum value of the principal’s objective function?
-\item How do differences in the objectives of the principal and agent influence their optimal post-wildfire salvage harvesting decisions in British Columbia?
-\item How does the rolling structure of the salvage harvesting model affect the optimal harvesting decisions and overall outcomes? 
+\item How do realized salvage and the government's payment respond to the subsidy, and how do both compare with anticipated salvage?
+\item How is the payment split among burned stumpage, additional company profit, and resource cost?
+\item How does a single-pass plan over the 100-year horizon compare with a rolling-horizon plan that re-solves the forest estate model and the government and company linear programs every ten years?
 \end{itemize}
 
 \section{Thesis structure}
@@ -154,11 +153,10 @@ This thesis is organized into five chapters, followed by appendices, using an in
 \paragraph{}
 Chapter 1 introduces the research topic. It describes the wildfire-management context in British Columbia, the role and challenges of post-wildfire salvage harvesting, the relevant literature and research gap, and the study's motivation and research questions.
 \paragraph{}
-Chapter 2 presents the study area, input data, preprocessing procedures, principal and agent linear-programming formulations, rolling-horizon structure, model assumptions, and experimental design. It also describes the reproducibility materials supporting the model runs.
+Chapter 2 presents the study area, input data, preprocessing procedures, government and company linear-programming formulations, rolling-horizon structure, model assumptions, and experimental design. It also describes the reproducibility materials supporting the model runs.
 \paragraph{}
-Chapter 3 presents the results of the subsidy-level analysis, the principal--agent objective comparison, the rolling-horizon and single-pass comparison, and the sensitivity analysis. It reports harvest and salvage volumes, timing, decision records, and model-specific economic outcomes.
+Chapter 3 presents the results of the subsidy-level analysis, the salvage subsidy payment decomposition, the rolling-horizon and single-pass comparison, and the burned-price sensitivity analysis. It reports anticipated and realized salvage, payment components, harvest and salvage volumes, planning and company objectives, and model-comparison outcomes.
 \paragraph{}
-Chapter 4 interprets the findings in relation to the research questions, explains the subsidy response and principal--agent outcomes, and discusses the implications of adaptive planning for post-wildfire salvage harvesting.
+Chapter 4 interprets the findings in relation to the research questions, explains the subsidy response, payment decomposition, planning architecture, and burned-price sensitivity, and discusses their implications for post-wildfire salvage harvesting.
 \paragraph{}
-Chapter 5 summarizes the main findings and practical implications, states the study limitations, and identifies directions for future research, including a bilevel principal--agent formulation and additional model extensions. 
-
+Chapter 5 summarizes the main findings and practical implications, states the study limitations, and identifies directions for future research, including a bilevel principal-agent model update and additional model extensions. 

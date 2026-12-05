@@ -1,44 +1,49 @@
 \chapter{List of Symbols}
 
-% This changes the default spacing of the table. Make sure to reset it to 1 after finished.
 \def\arraystretch{1.5}
-% The longtable environment allows the table to span multiple pages
 \begin{longtable}[l]{l l}
     \multicolumn{2}{l}{\textbf{Sets and indices}} \\
     $c \in C$ & Cohort index and set of aggregate cohorts \\
-    $y \in Y$ & Annual implementation-period index and set \\
+    $y \in Y$ & Annual implementation-year index and set \\
     \addlinespace
     \multicolumn{2}{l}{\textbf{Decision variables and state variables}} \\
-    $o_{c,y}$ & Principal offer fraction for cohort $c$ in year $y$ \\
+    $o_{c,y}$ & Government offer fraction for cohort $c$ in year $y$ \\
     $\bar{o}_{c,y}$ & Cumulative offer fraction through year $y$ \\
-    $H_{c,y}$ & Agent green-harvest fraction \\
-    $S_{c,y}$ & Agent burned-wood salvage fraction \\
-    $V_{c,y}$ & End-of-year live-volume fraction \\
-    $B_{c,y}$ & End-of-year burned-inventory fraction \\
-    $E_{c,y}$ & Live-volume fraction after green harvest and before fire \\
-    $I_{c,y}$ & Annual fire influx, expressed as a volume fraction \\
+    $H_{c,y}$ & Green-harvest volume in cohort $c$ and year $y$ \\
+    $S_{c,y}$ & Burned-wood salvage volume in cohort $c$ and year $y$ \\
+    $V^g_{c,y}$ & Live green volume at the end of year $y$ \\
+    $B_{c,y}$ & Burned inventory at the end of year $y$ \\
+    $E_{c,y}$ & Live volume after harvest and before fire \\
+    $I_{c,y}$ & Annual fire influx \\
+    $A^b_{c,y}$ & Burned volume available for salvage \\
+    $S^a_{c,y}$ & Government-anticipated salvage volume \\
+    $S^r$ & Total realized salvage volume \\
+    $S^{\mathrm{cap}}$ & Offered share of available burned volume on the realized path \\
     \addlinespace
-    \multicolumn{2}{l}{\textbf{Parameters and objective values}} \\
-    $V^{green}_c$ & Green standing volume of cohort $c$ \\
-    $V^{burned}_c$ & Initial salvageable burned volume of cohort $c$ \\
-    $V^{standing}_c$ & Initial standing volume used to scale agent flows \\
-    $q_c$ & Principal cashflow coefficient for a fully offered cohort \\
-    $R_c$ & Annual burn probability for cohort $c$ \\
+    \multicolumn{2}{l}{\textbf{Parameters and account values}} \\
+    $V^g_{c,0}$ & Initial live green standing volume of cohort $c$ \\
+    $G_{c,y}$ & Expected live volume at offer year $y$ \\
+    $R_c$ & Annual burn probability for cohort $c$, equal to $1/\mathrm{MFRI}$ \\
     $d$ & Annual retention fraction of unsalvaged burned inventory \\
-    $W_c$ & Burned-wood value used in the principal's expected-loss term \\
-    $p^{green}_c, p^{burned}_c$ & Green and burned product prices \\
-    $c^{green}_c, c^{burned}_c$ & Green-harvest and salvage costs \\
-    $k^{green}_c, k^{burned}_c$ & Green and burned transport costs \\
-    $s^{green}, s^{burned}$ & Common green and burned stumpage rates \\
-    $\gamma$ & Salvage subsidy per cubic metre actually salvaged \\
-    $m^{green}_c, m^{salvage}_c$ & Green-harvest and salvage margins \\
+    $W_{c,y}$ & Expected burned-wood value at offer year $y$ \\
+    $\phi_{dt}$ & Initial burned share for development type $dt$ \\
+    $p^g_c,p^b_{c,y}$ & Green and year-specific burned product prices \\
+    $\kappa^g_c,\kappa^b_c$ & Green-harvest and burned-wood salvage costs \\
+    $k^g_c,k^b_c$ & Green and burned-wood transport costs \\
+    $s^g,s^b$ & Green and burned stumpage rates \\
+    $\gamma$ & Subsidy per cubic metre actually salvaged \\
+    $m^g_c,m^s_{c,y}$ & Green-harvest and year-specific salvage margins \\
     $r$ & Annual discount rate \\
     $\delta_y$ & Discount factor for year $y$ \\
-    $Z$ & Principal offer-stage objective value \\
-    $Z_A$ & Agent discounted net-present-value objective \\
+    $Z^a$ & Government planning objective \\
+    $Z_A$ & Discounted company objective \\
+    $F$ & Government net fiscal position \\
+    $A$ & Undiscounted company profit \\
+    $A_0$ & Company profit at zero subsidy \\
+    $J$ & Total surplus, $F+A$ \\
+    $J_0$ & Total surplus at zero subsidy \\
     \addlinespace
     \multicolumn{2}{l}{\textbf{Mathematical operators}} \\
     $\sum$ & Summation \\
 \end{longtable}
-% Reset spacing to default
 \def\arraystretch{1}

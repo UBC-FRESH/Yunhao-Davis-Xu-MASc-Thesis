@@ -1,24 +1,21 @@
 \begin{table}[H]
 \centering
-\caption{Configuration and total-outcome comparison between the rolling-horizon and single-pass models}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Rolling horizon and single pass with the same initial burned inventory and boundary rule. All volumes, area values, and dollar amounts are 100-year totals.}
 \label{tab:scenario3_total_comparison}
-\begin{tabular}{p{5.0cm} p{4.2cm} p{4.2cm}}
+\makebox[\textwidth][c]{%
+\begin{tabular}{>{\centering\arraybackslash}p{1.4cm}>{\centering\arraybackslash}p{0.8cm}>{\centering\arraybackslash}p{2.4cm}>{\centering\arraybackslash}p{1.6cm}>{\centering\arraybackslash}p{1.7cm}>{\centering\arraybackslash}p{1.8cm}>{\centering\arraybackslash}p{2.7cm}}
 \toprule
-\textbf{Parameter or outcome} & \textbf{Rolling horizon} & \textbf{Single pass} \\
+\shortstack[c]{Subsidy\\(\$/m$^3$)\\~} & \shortstack[c]{Mode\\~\\~} & \shortstack[c]{Green\\harvest\\(m$^3$)} & \shortstack[c]{Salvage\\(m$^3$)\\~} & \shortstack[c]{Area burned\\(ha)\\~} & \shortstack[c]{Planning\\objective (\$M)\\~} & \shortstack[c]{Discounted company\\objective (\$M)\\~} \\
 \midrule
-Planning strategy & Re-solved at each 10-year step & Solved once at the beginning \\
-Simulation horizon & 100 years & 100 years \\
-WS3 planning horizon & 15 periods at each step & 15 periods at the initial solve \\
-Cohort-state updating & Updated and passed to the next WS3 solve & Replayed over the full horizon without rolling re-solves \\
-Burned-inventory boundary & Reset at each 10-year rolling boundary & Reset at each 10-year boundary \\
-Annual burn-inventory decay & 0.85 retention rate & 0.85 retention rate \\
-Subsidy rate & \$24.10/m$^3$ & \$24.10/m$^3$ \\
-Burned-timber price discount & 0.65 & 0.65 \\
-Green harvest (m$^3$) & 36,213,824 & 33,901,969 \\
-Burned-wood salvage (m$^3$) & 274,670 & 243,739 \\
-Reported principal objective (\$ million) & 451.31 & 398.61 \\
-Adjusted principal objective (\$ million) & 455.43 & 402.27 \\
-Agent objective (\$ million) & 407.38 & 382.34 \\
+24.10 & RH & 196,896,129 & 147,390 & 2,514,934 & 2,803.700 & 2,162.366 \\
+24.10 & SP & 182,961,853 & 148,286 & 2,516,080 & 2,588.897 & 2,051.296 \\
+30.80 & RH & 196,896,129 & 350,988 & 2,514,934 & 2,771.287 & 2,162.769 \\
+30.80 & SP & 182,961,853 & 334,449 & 2,516,080 & 2,560.210 & 2,051.687 \\
+53.90 & RH & 196,896,129 & 1,871,687 & 2,514,934 & 2,659.537 & 2,169.918 \\
+53.90 & SP & 182,961,853 & 1,422,797 & 2,516,080 & 2,461.306 & 2,058.100 \\
 \bottomrule
 \end{tabular}
+}
 \end{table}

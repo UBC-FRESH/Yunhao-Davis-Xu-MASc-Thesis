@@ -1,162 +1,212 @@
 \chapter{Discussion}
 \section{Subsidy-Level Analysis}
+\paragraph{}
+The difference between anticipated and realized salvage is a central feature of
+the model's sequential structure. The government planning model anticipates
+salvage of the offered share of available burned volume, denoted by $S^a$,
+whereas companies subsequently determine realized salvage $S^r$ using their
+own discounted profitability. The government planning model does not receive the
+company's realized response while its offer plan is being solved. Consequently,
+anticipated salvage can exceed realized salvage for two related reasons: the
+planning inventory does not subtract the salvage it anticipates from later
+availability, and companies may leave offered burned volume unsalvaged when its
+margin is negative. The same distinction explains the difference between the
+budgeted subsidy, $\gamma S^a$, and the paid subsidy, $\gamma S^r$. The
+budgeted amount belongs to the government's planning account, while the paid
+amount is calculated only from realized salvage. This feature is a consequence of the current sequential single-level optimization
+architecture: the government problem is solved before the company response is
+known and does not internalize the company's optimal reaction. A true bilevel
+formulation would place the company problem explicitly at the lower level of
+the government's problem, allowing the government to anticipate the company's
+best response when selecting offers and subsidy rates and thereby reducing this
+planning--payment mismatch.
 
-\subsection{Optimal subsidy level}
+\subsection{Subsidy response and salvage volume}
 \paragraph{}
-Under the baseline scenario, the highest adjusted principal objective occurred at a subsidy of \$24.10/m$^3$. At this subsidy, the model produced 36,213,823.85 m$^3$ of green harvest and 274,670.23 m$^3$ of burned-wood salvage. The unadjusted principal
-objective was approximately \$451.31 million, while the adjusted principal
-objective was approximately \$455.43 million. Therefore, \$24.10/m$^3$ is the
-preferred subsidy from the principal's perspective under the baseline assumptions.
-The \$53.90/m$^3$ subsidy (which results in the highest salvage harvesting volume) should instead be interpreted as the value that
-maximizes physical salvage volume. This result is conditional on the assumed burned-timber price discount. The sensitivity analysis considers burned-price discounts from 0.45 to 0.85 and shows that the subsidy thresholds change when the value of burned timber changes. Consequently, \$24.10/m$^3$ should not be interpreted as a universal subsidy; it is the preferred value for the baseline 0.65 discount scenario.
+Under the baseline scenario, realized salvage began at \$21.50/m$^3$ and
+increased in discrete steps as the subsidy increased. Companies recovered
+147,390 m$^3$ at \$24.10/m$^3$ and 1,871,687 m$^3$ at \$53.90/m$^3$, while
+the government's anticipated recovery remained 4,837,689 m$^3$. Green harvest
+remained constant at 196,896,129 m$^3$ across the subsidy levels examined.
+Thus, \$24.10/m$^3$ represents a first substantial recovery level, whereas
+\$53.90/m$^3$ produces maximum physical recovery. 
+The activation level of \$21.50/m$^3$ approximately covers the operating
+requirements of the first profitable salvage opportunities, allowing salvage
+to begin. Only a small volume is recovered at this level, however, because the
+value of burned wood varies across cohorts and product grades. The subsidy is
+therefore sufficient for only the most favorable opportunities at the activation
+point. As the subsidy increases, additional opportunities with lower burned-wood
+value or higher effective operating costs become profitable, and realized
+salvage volume increases in discrete steps.
+At \$53.90/m$^3$, realized salvage reaches its maximum of 1,871,687 m$^3$.
+Higher subsidy rates do not increase this volume through \$80.00/m$^3$ because
+the available offered burned volume, rather than company profitability, becomes
+the binding limitation. Additional subsidy beyond this point therefore changes
+the payment received by companies but does not generate additional physical
+salvage.
 
-\subsection{Interpretation of principal value measures}
+\subsection{Interpretation of planning and payment accounts}
 \paragraph{}
-The decline in the unadjusted principal objective is primarily a consequence of
-the model's sequential principal--agent structure. The principal LP is solved
-first, before the agent LP determines which offered opportunities are actually
-harvested or salvaged. The unadjusted principal objective therefore records the
-principal's offer-stage economics and subsidy cost, but it does not receive a
-realized reward when the agent subsequently salvages burned timber. As the
-subsidy increases, the principal's recorded subsidy cost increases without a
-corresponding salvage benefit being credited to the unadjusted objective. On
-subsidy plateaus, the agent's response remains unchanged while the subsidy cost
-continues to increase, so the unadjusted objective declines. When a higher
-subsidy activates additional salvage, the unadjusted objective still does not
-directly credit the principal for the value of that realized recovery.
-\paragraph{}
-The adjusted principal objective is necessary to evaluate the complete policy
-outcome after the agent's response is known. It adds the green stumpage value of
-the burned timber actually recovered by the agent to the principal's reported
-offer-stage objective. This post-processing measure captures both sides of the
-policy trade-off: the subsidy expenditure paid by the principal and the value
-of the salvage response induced from the agent. It is not a replacement LP
-objective and does not change either optimization problem. Instead, this
-adjustment provides a way to connect the agent's realized salvage response back
-to the principal's economic evaluation.
+The government planning objective $Z^a$ evaluates the offer plan and the
+expected loss associated with unoffered burned wood. As the subsidy rate increases, the government planning objective generally
+decreases because the government model records the anticipated subsidy as a
+planning cost before the company response is solved. The planning problem does
+not receive the company's later realized salvage response as an additional
+reward. Consequently, when a higher subsidy increases the anticipated payment the planning cost rises without
+a corresponding benefit being credited to $Z^a$. This explains why the
+planning objective declines with the subsidy even when realized salvage
+increases, and why it continues to decline after salvage reaches its maximum.
+To address this issue, the results chapter includes a realized
+payment decomposition that separates burned stumpage returned to the government,
+additional company profit, and resource cost. This decomposition evaluates the
+actual payment after the company response is observed. A total surplus study is also included, which is defined as
+$J=F+A$, where $F$ is the government net fiscal position and $A$ is
+undiscounted company profit. Together, total surplus and the payment
+decomposition provide a common accounting measure that connects the government
+LP's plan with the company LP's realized response, without turning the
+sequential model into a bilevel model.
 
-\subsection{Cause of the stepwise response}
+
+\subsection{Stepwise relationship between subsidy and realized salvage}
 \paragraph{}
-The stepwise response occurs because the agent does not increase salvage
-continuously as the subsidy increases. At each subsidy level, the agent solves a
-linear program and selects the most economically attractive cohort and year
-combinations. A small subsidy increase may not be sufficient to make an
-additional harvesting opportunity profitable, so the existing solution remains
-unchanged and salvage volume forms a plateau. When the subsidy crosses a threshold, another group of burned-wood opportunities becomes profitable. The agent then changes its optimal solution and salvage volume increases abruptly. Salvage begins at approximately \$23.90/m$^3$ and additional increases occur near \$30.80, \$36.30, \$40.60, \$46.90, and \$53.90/m$^3$. These thresholds reflect changes in the active solution of the agent's optimization problem rather than a linear physical response to the subsidy.
+The stepwise response occurs because the company LP selects the most
+economically attractive cohort-year opportunities. A subsidy increase below
+the next profitability threshold leaves the active solution unchanged and
+creates a plateau. When the threshold is crossed, additional burned-wood
+opportunities become profitable and realized salvage increases abruptly. In
+the results, recovery begins at \$21.50/m$^3$, rises through the steps
+at \$24.00, \$24.10, \$25.00, \$30.80, \$40.00, and \$50.00/m$^3$, and
+reaches its maximum at \$53.90/m$^3$.
+The realized-volume sequence makes the stepwise pattern explicit. Salvage was
+zero at \$21.40/m$^3$ and increased to 5,716 m$^3$ at \$21.50/m$^3$,
+76,026 m$^3$ at \$24.00/m$^3$, 147,390 m$^3$ at \$24.10/m$^3$, and
+167,262 m$^3$ at \$25.00/m$^3$. It then increased to 350,988 m$^3$ at
+\$30.80/m$^3$, 610,798 m$^3$ at \$40.00/m$^3$, and 1,487,059 m$^3$ at
+\$50.00/m$^3$. Realized salvage reached 1,871,687 m$^3$ at
+\$53.90/m$^3$ and remained at that level through \$80.00/m$^3$.
 \paragraph{}
 The rolling-horizon structure reinforces this pattern. Burned timber is subject
 to annual decay, and the model re-optimizes as cohort inventories change. A
-higher subsidy can therefore make additional cohorts profitable in later
-rolling-horizon periods, causing cumulative salvage to increase in discrete
-stages. The step-level results provide more specific evidence for this mechanism.
-At a subsidy of \$24.10/m$^3$, the agent salvages burned timber in only the
-first year of each ten-year implementation window. The number of years with
-positive salvage within each window increases to two at \$30.80/m$^3$, three at
-\$36.30/m$^3$, four at \$40.60/m$^3$, six at \$46.90/m$^3$, and all ten years
-at \$53.90/m$^3$. The corresponding total salvage volumes are approximately
-274,670m$^3$, 518,271m$^3$, 731,062m$^3$, 874,595m$^3$, 1,162,096m$^3$, and 1,389,422 m$^3$,
-respectively.
-\paragraph{}
-This pattern shows that the subsidy affects not only whether salvage occurs,
-but also how long the agent continues salvaging within each implementation
-window. The agent first selects the most profitable early salvage opportunities.
-As those opportunities are exhausted, later-year salvage becomes less
-attractive because the burned inventory is subject to decay and the agent's
-future returns are discounted. The remaining opportunities therefore require a
-higher subsidy to become profitable. In this sense, the stepwise response is
-also an expression of the agent's intertemporal behaviour: if the principal
-wants salvage to continue into further years or later opportunities, it must
-offer a subsidy high enough to compensate for the lower or delayed economic
-return. The model does not imply that every additional dollar of subsidy
-produces more salvage; rather, the subsidy must cross the next profitability
-threshold before the agent changes its schedule. 
-\paragraph{}
-This result also illustrates how asymmetric information and different goals can
-produce divergent outcomes. The principal values the recovery of burned timber
-and controls the offers and subsidy, while the agent evaluates opportunities
-using its own harvesting, transportation, stumpage, timing, and decay-related
-costs. The principal's offer therefore does not guarantee that the agent will
-execute the associated salvage. Because the principal cannot directly control
-the agent's operational response, and because the agent has better information
-about its own operating feasibility and costs, the same subsidy can produce no
-additional salvage until the agent's private profitability threshold is crossed.
-The stepwise response is therefore consistent with a principal--agent problem:
-the principal's public objective and the agent's private profit objective are
-not automatically aligned, and subsidy design is required to connect the two.
-
-\subsection{Policy implication for the principal}
-\paragraph{}
-The principal should offer approximately \$24.10/m$^3$ under the baseline
-assumptions. This subsidy is just high enough to induce the larger salvage
-response of approximately 274,670 m$^3$, without paying for the substantially
-more expensive salvage volumes obtained at higher subsidy levels. The principal should not automatically increase the subsidy to \$53.90/m$^3$. Although that subsidy maximizes salvage volume, it also increases subsidy expenditure and lowers the unadjusted principal objective. A higher subsidy is justified only when it crosses a threshold that generates a sufficiently valuable additional salvage response. Within a plateau, increasing the subsidy does not change the agent's behaviour and therefore represents an unnecessary policy cost. The subsidy should be implemented as a conditional payment per cubic metre of burned timber actually salvaged. The principal should monitor the resulting salvage response and revise the subsidy if timber prices, operating costs, or fire-related assumptions change.
+higher subsidy can therefore make additional cohort-year opportunities
+profitable in later rolling-horizon periods, causing cumulative salvage to
+increase in discrete stages. The response reflects both company profitability
+and the timing of burned-inventory recovery. The subsidy therefore affects both whether salvage occurs and which
+opportunities remain profitable after decay and discounting. The government
+offer does not guarantee execution: companies select only operations whose
+modeled salvage margins are sufficiently positive. The result reflects the separation between government planning and company
+response. The government controls offers and subsidy rates, while companies
+evaluate each opportunity using product prices, harvesting and transport costs,
+stumpage, decay, and discounting. Thus, the misalignment of goals inherent in
+the government--company incentive problem gives rise to this stepwise relationship.
 
 
-\section{Principal--Agent Objective Comparison}
+\subsection{Policy implications for subsidy design}
 \paragraph{}
-This section discusses the simulation used to compare the principal's and
-agent's decisions under the baseline policy conditions. The simulation used a
-subsidy of \$24.10/m$^3$, a burned-timber price discount of 0.65, and a
-burn-rate multiplier of 1.0. The simulation provides a direct comparison of principal-controlled opportunities, agent-selected actions, harvest timing, salvage recovery, and the resulting economic outcomes.
+The results do not identify a single universally preferred subsidy. A rate of
+\$24.10/m$^3$ produces the first substantial recovery of 147,390 m$^3$,
+whereas \$53.90/m$^3$ produces the maximum recovery of 1,871,687 m$^3$.
+Selecting between these levels requires comparing the additional recovery with
+its operational cost and any non-market recovery benefits.
+Because the payment is made per cubic metre actually salvaged, subsidy design
+should also account for the difference between anticipated and realized
+salvage. Within a recovery plateau, increasing the subsidy changes the payment
+but not the physical salvage outcome.
 
-\subsection{Principal offers and agent responses}
-\paragraph{}
-The results show that the agent's response was not uniform across cohorts or
-years. During the first ten-year implementation step, the model recorded 1,900
-positive offer records, 1,900 positive green-harvest decisions, and 190 positive
-salvage decisions. The difference between the green-harvest and salvage
-decisions indicates that green harvesting was broadly supported by the offers,
-whereas salvage was more selective. The number of positive green-harvest
-decisions generally declined in later rolling-horizon steps, while salvage
-decisions continued throughout the simulation. The raw run manifests show that the two optimization stages remain coupled but distinct. The principal's offer fractions define the opportunities available to the agent, while the agent's green-harvest and salvage fractions determine the volume actually harvested. Consequently, the principal can influence the agent's decision space without directly controlling the agent's operational response. This is the central principal--agent relationship represented by the model.
 
-\subsection{Differences between green harvest and salvage}
+\section{Salvage Subsidy Payment Decomposition}
 \paragraph{}
-At the selected subsidy, the 100-year simulation produced
-36,213,823.85 m$^3$ of green harvest and 274,670.23 m$^3$ of burned-wood
-salvage. Green harvest remained approximately constant across the subsidy
-experiments because the green-harvest schedule was primarily determined by the
-WS3 opportunities and the annual green-volume ceiling. The subsidy was applied
-to burned timber and therefore did not materially change the total green
-harvest under the tested conditions. Burned-wood salvage responded differently because it depended directly on the agent's salvage margin. The agent salvaged burned timber only when the value of the recovered wood and the subsidy were sufficient to compensate for harvesting, transportation, stumpage, timing, and decay-related losses. This explains why a principal policy designed to increase salvage recovery must address the agent's profitability rather than only increase the volume of timber offered.
+This section extends Section 4.1 by examining the economic composition of the
+realized subsidy payment. Section 4.1 discussed the subsidy response,
+anticipated and realized salvage, and the planning--payment distinction. The
+present section uses the same model accounts to examine how the realized
+payment is distributed among burned stumpage, additional company profit, and
+resource cost across the analyzed subsidy levels.
+The section also analyzes total surplus, $J=F+A$, to evaluate the combined
+economic outcome of the government and company accounts.
+Analyzing the decomposition is important because the gross subsidy is not the
+same as the social or economic cost of the program. Separating transfers from
+resource cost avoids treating payments between the government and companies as
+net losses to the system. It also avoids confusing the government's budgeted
+subsidy with the payment actually made on realized salvage, or interpreting a
+planning objective as a welfare measure. The decomposition therefore provides
+a clearer basis for evaluating who receives the payment, what portion reflects
+real resource use, and how the payment changes when physical recovery reaches
+its maximum.
 
-\subsection{Harvesting timing}
+\subsection{Distribution of the realized payment}
 \paragraph{}
-Green harvesting occurred throughout the 100-year implementation period. Within
-the first rolling-horizon step, annual green harvest was approximately
-500,396 m$^3$ for the first nine years and approximately 342,918 m$^3$ in the
-tenth year. Burned-wood salvage followed a different pattern: 36,782.75 m$^3$
-was salvaged in the first year of the first step, with no additional salvage in
-the remaining nine years. Similar timing occurred in later steps, although
-salvage declined from approximately 36,783 m$^3$ in the first step to
-approximately 20,316 m$^3$ in the tenth step. This timing reflects the misalignment between the principal's and agent's
-economic incentives. The principal has an incentive to offer burned timber
-early because delaying salvage increases the expected loss of burned-wood value.
-The agent also prefers early opportunities because early returns are less
-affected by the three-percent discount rate. However, the agent is constrained
-by the low profitability of burned wood after harvesting, transportation,
-stumpage, timing, and decay effects are considered. As burned inventory decays
-and future returns are discounted, later salvage opportunities become less
-attractive to the agent even when the principal continues to value their
-recovery. As the simulation progresses, the remaining inventory and profitable
-opportunities are reduced, which explains the declining salvage volumes. The
-principal's desire to reduce burned-wood loss therefore does not automatically
-generate a comparable agent response. The subsidy must be sufficiently high to
-compensate for the deteriorating salvage margin, explaining why salvage is
-concentrated early in each implementation window and why additional salvage
-appears only after a profitability threshold is crossed.
+The payment shares changed substantially with the subsidy level. At
+\$24.10/m$^3$, resource cost represented approximately 98.0\% of the realized
+payment, while additional company profit represented 0.97\% and burned
+stumpage represented approximately 1.04\%. At \$30.80/m$^3$, the company-profit
+share increased to 10.79\%, while resource cost remained the largest
+component. At \$53.90/m$^3$, the company-profit share reached 22.28\%. At
+\$80.00/m$^3$, it increased further to 47.64\%, while the resource-cost and
+burned-stumpage components remained unchanged from their values at
+\$53.90/m$^3$.
+This distribution indicates that the economic meaning of the subsidy changes
+as recovery expands. At lower subsidy levels, most of the payment is associated
+with the resource cost of initiating salvage. As the subsidy crosses additional
+profitability thresholds, the company-profit share grows because companies
+receive larger payments for operations. Once
+physical recovery reaches its maximum, further subsidy increases do not create
+additional resource recovery; they increase the company-profit share while the
+resource-cost component remains unchanged. Consequently, a higher subsidy is
+justified only when the additional recovery generated at the next threshold
+has sufficient non-market value to offset its incremental resource cost. Within
+a plateau, increasing the subsidy does not change recovery and therefore only
+changes the distribution of the payment.
 
-\subsection{Policy implications}
 \paragraph{}
-The results indicate that the principal should not assume that offering more
-burned timber will automatically produce more salvage. Effective policy must
-coordinate the timing and composition of offers with a subsidy that makes the
-agent's response economically feasible. The principal should also distinguish between green-timber supply and
-burned-wood recovery. Green supply can remain stable under the existing WS3 and
-AAC constraints, while burned-wood salvage changes substantially with the
-agent's economic incentives. This means that a policy can preserve green timber
-supply while selectively increasing salvage recovery through targeted
-incentives.
+The increase in the company-profit share follows from the model's salvage
+margin. The higher subsidy performs two functions simultaneously: it makes
+additional cohort-year salvage opportunities profitable and increases the
+company's profit margin on every cubic metre already being salvaged. At lower subsidy
+levels, most of the payment is absorbed by the resource cost required to make
+marginal operations feasible, so the company-profit share is only 0.97\% at
+\$24.10/m$^3$. As the subsidy crosses additional profitability thresholds, more
+opportunities become feasible and the company-profit share rises to 22.28\% at
+\$53.90/m$^3$. After the physical salvage cap binds at \$53.90/m$^3$, realized
+volume no longer changes, but each additional subsidy dollar is applied to the
+same salvaged volume and is recorded as additional company profit. Consequently,
+the company-profit share reaches 47.64\% at \$80.00/m$^3$ even though physical
+recovery remains constant.
+
+\subsection{Government, company, and total-surplus accounts}
+\paragraph{}
+The account movements imply that subsidy policy has both distributive and
+resource-efficiency consequences. The government fiscal loss and the increase
+in company profit should not be interpreted independently, because the subsidy
+is a transfer between the two accounts and cancels in $J=F+A$. The decline in
+total surplus therefore indicates that the real resource losses associated with
+additional salvage exceed the additional company gain generated by those
+operations. In the absence of sufficient non-market recovery benefits, a
+larger subsidy can consequently redistribute value without improving overall
+economic surplus. Once the physical salvage cap binds at \$53.90/m$^3$,
+additional subsidy produces no further physical recovery or total-surplus gain;
+it only reallocates value from the government to companies. 
+Among the subsidy levels examined, $J$ is highest at
+\$24.10/m$^3$, with total surplus of $9,001.756$ million. This indicates that
+the first substantial recovery level has the lowest total-surplus loss among
+the positive-subsidy policies in the table. The result instead indicates that the first substantial
+recovery is the least costly positive intervention among the reported subsidy
+levels, before higher subsidies activate more costly recovery opportunities.
+
+\subsection{Policy implications for subsidy design}
+\paragraph{}
+The payment decomposition implies that subsidy design should be based on the
+recovery generated at each threshold rather than on the gross payment or the
+company-profit response alone. A subsidy near \$24.10/m$^3$ produces the first
+substantial recovery and the highest total surplus among the positive-subsidy
+levels reported, whereas \$53.90/m$^3$ produces maximum physical recovery.
+The choice between these policy levels depends on whether the additional
+recovery has sufficient public or non-market value to justify its resource
+cost. Once maximum recovery is reached, a higher subsidy changes the payment
+allocation without increasing physical recovery. Payments should therefore be
+tied to salvage actually realized, and the government's planning account
+should not be interpreted as a complete welfare measure. A future bilevel
+formulation would allow the government to anticipate the company's optimal
+response directly when selecting offers and subsidy rates.
 
 \section{Rolling-Horizon Analysis}
 \paragraph{}
@@ -168,7 +218,7 @@ burned-inventory boundary treatment.
 
 \subsection{Adaptive planning versus single-pass planning}
 \paragraph{}
-The rolling-horizon model re-solves WS3, the principal problem, and the agent
+The rolling-horizon model re-solves WS3, the government problem, and the company
 problem at each ten-year boundary using the updated cohort state. Only the
 current ten-year implementation window is passed from the optimization model
 to the simulation. After harvest, fire, salvage, and decay are replayed, the
@@ -184,67 +234,54 @@ and a common burned-inventory boundary treatment.
 
 \subsection{Differences in total harvest outcomes}
 \paragraph{}
-The rolling-horizon model produced 36,213,823.85 m$^3$ of green harvest and
-274,670.23 m$^3$ of burned-wood salvage. The updated single-pass model produced
-33,901,969.48 m$^3$ of green harvest and 243,738.87 m$^3$ of burned-wood
-salvage. Thus, the rolling-horizon structure produced approximately 2.31 million
-m$^3$ more green harvest and approximately 30,931 m$^3$ more burned-wood
-salvage. Relative to the single-pass result, the rolling model produced
-approximately 6.8\% more green harvest and approximately 12.7\% more
-burned-wood salvage. Because both models use the same burned-inventory reset,
-these differences reflect the planning structures rather than different
-boundary treatments. At the same time, since green-harvest opportunities are generated by WS3, the additional harvest volume in the rolling-horizon model remains consistent with
-the modeled timber-supply sustainability conditions. 
-
-\subsection{Harvesting timing and decadal patterns}
-\paragraph{}
-The rolling-horizon model generated a relatively stable green-harvest schedule
-that declined over successive ten-year steps, whereas the single-pass schedule
-declined initially and increased in later decades. The models have the same
-first implementation decade because they begin from the same cohort state and
-solve the same initial WS3 problem. Their schedules diverge after this point
-because the rolling-horizon model re-solves WS3 and the principal--agent LPs
-after each implemented decade. The subsequent schedule is therefore based on
-the updated cohort ages and areas after harvest, fire, salvage, and regeneration.
-The single-pass model instead retains the schedule selected at the initial
-decision point. These different treatments of the cohort state explain the
-contrasting decadal green-harvest patterns. Burned-wood salvage was concentrated near the beginning of each implementation
-window under both planning structures. This timing follows directly from the
-annual decay of burned inventory and discounting of later returns. In addition,
-unsalvaged burned inventory is reset at the common 10-year boundary, preventing
-salvage opportunities from being carried into subsequent windows. The agent
-therefore selects the salvage opportunities with the highest remaining modeled
-margin early in each window.
+At all three subsidy levels, the rolling-horizon model produced 196,896,129
+m$^3$ of green harvest, while the single-pass model produced 182,961,853
+m$^3$. Thus, single pass produced 7.08\% less green harvest at each subsidy.
+Rolling-horizon realized salvage was 147,390 m$^3$, 350,988 m$^3$, and
+1,871,687 m$^3$ at the three subsidy levels, compared with 148,286 m$^3$,
+334,449 m$^3$, and 1,422,797 m$^3$ under single pass. The resulting salvage
+differences were +0.61\%, --4.71\%, and --23.98\%, respectively. Cumulative
+area burned was 2,514,934 ha under rolling horizon and 2,516,080 ha under
+single pass, a difference of 1,146 ha. The very small difference in cumulative area burned indicates that the
+differences in green harvest and salvage were caused primarily by planning
+architecture rather than by substantially different fire exposure. Rolling-
+horizon re-optimization updates cohort ages, areas, and WS3 opportunities after
+each implementation window, which allows the model to generate more green
+harvest than the committed single-pass schedule. 
 
 \subsection{Objective-function outcomes}
 \paragraph{}
-The corresponding adjusted principal values were
-approximately \$455.43 million for the rolling-horizon model and \$402.27 million for the single-pass model, respectively. The
-reported agent objective was approximately \$407.38 million for the
-rolling-horizon model and approximately \$382.34 million for the
-single-pass model. The rolling model therefore produced an adjusted principal
-value approximately \$53.16 million higher and an agent objective approximately
-\$25.04 million higher. The difference in adjusted principal value reflects how
-the two planning structures allocate harvesting opportunities under the common
-boundary assumption. Under the assumptions of this
-case study, the rolling-horizon model is preferable to the single-pass model
-because it produces higher reported principal and agent objective values, in
-addition to higher green-harvest and salvage volumes. Within the model setting,
-this represents a win--win outcome: both decision-makers receive higher
-objective values while the additional green harvest remains consistent with the
-timber-supply sustainability conditions represented by WS3.
-
+At \$24.10/m$^3$, the government planning objective was \$2,803.700 million
+under rolling horizon and \$2,588.897 million under single pass, while the
+discounted company objectives were \$2,162.366 million and \$2,051.296 million,
+respectively. At \$30.80/m$^3$, the corresponding planning objectives were
+\$2,771.287 million and \$2,560.210 million, and the company objectives were
+\$2,162.769 million and \$2,051.687 million. At \$53.90/m$^3$, the planning
+objectives were \$2,659.537 million and \$2,461.306 million, while the company
+objectives were \$2,169.918 million and \$2,058.100 million. Single pass
+therefore produced planning-objective differences of --7.86\%, --7.82\%, and
+--7.66\%, and discounted company-objective differences of --5.14\%, --5.13\%,
+and --5.15\%, respectively. The government planning objective evaluates the offer plan, whereas
+the company objective evaluates discounted private profit under the offers.
+They therefore describe how the two planning architectures affect distinct
+decision-maker accounts. The consistent reduction in both the government planning objective and the
+discounted company objective under single pass indicates that state updating
+and repeated re-optimization influence both public planning outcomes and
+private operating outcomes. The rolling-horizon structure changes the future
+opportunity set available to companies while also allowing the government to
+revise its offers after each implemented period.
 \subsection{Benefits of adaptive planning}
 \paragraph{}
 The main benefit of the rolling-horizon structure is adaptability. It allows
 the model to incorporate realized harvest and fire outcomes, update live and
-burned inventories, recalculate WS3 opportunities, revise principal offers,
-and respond to the agent's previous decisions. This is particularly relevant
+burned inventories, recalculate WS3 opportunities, revise government offers,
+and respond to companies' previous decisions. This is particularly relevant
 to post-wildfire planning because the location, severity, recoverable volume,
 and economic value of burned timber change over time. Under the common reset
-assumption, the rolling-horizon model produced higher green-timber supply,
-cumulative burned-wood salvage, and reported objective values. These outcomes
-are consistent with the value of adaptive planning and reflect the effect of
+assumption, the rolling-horizon model produced higher green-timber supply at
+all tested subsidy levels, while the salvage difference depended on the subsidy
+level. The planning and discounted company objectives were higher under rolling
+horizon at all three tested levels. These outcomes reflect the effect of
 repeated re-optimization relative to one-time planning.
 
 \subsection{Implications for post-wildfire planning}
@@ -258,3 +295,41 @@ more realistic representation of operational decision-making. Overall, the
 results indicate that the rolling-horizon model is useful for representing
 adaptive government--industry decision-making after wildfire. Different
 priorities or parameter settings could produce different comparisons.
+
+\section{Sensitivity Analysis}
+\paragraph{}
+The sensitivity analysis shows that the value of burned wood affects
+the subsidy required to activate salvage, but does not change the maximum
+physical recovery. When the burned-price multiplier was 0.45, the activation
+interval was \$40.00--\$53.90/m$^3$, the first substantial recovery occurred at
+\$53.90/m$^3$, and the maximum-recovery subsidy was \$70.00/m$^3$. At the
+baseline multiplier of 0.65, the activation interval shifted to
+\$21.40--\$21.50/m$^3$, the first substantial recovery occurred at
+\$24.10/m$^3$, and the maximum-recovery subsidy was \$53.90/m$^3$. At the
+highest multiplier of 0.85, salvage was active at zero subsidy and the first
+substantial recovery occurred at \$15.00/m$^3$. Despite these changes in activation, maximum recovery remained 1,871,687
+m$^3$ for all five burned-price multipliers. This result separates two limits
+in the model. At lower burned-wood values, company profitability limits
+participation and a larger subsidy is required to activate additional
+opportunities. Once profitability is sufficient, the offered share of available
+burned volume becomes the binding physical limit, so increasing burned-wood
+value or subsidy cannot increase maximum recovery without changing the offer
+structure or available inventory.
+\paragraph{}
+This distinction has implications for future policy and model design. When
+profitability is the binding constraint, a subsidy or price-support instrument
+can make additional salvage opportunities feasible. When the offered share of
+available burned volume is binding, however, increasing the subsidy alone
+cannot increase recovery. Additional recovery would require changes to the
+offer structure, accessible inventory, operational capacity, or other physical
+constraints. Effective policy may therefore need to combine financial
+incentives with measures that expand the feasible set of salvage operations. The sensitivity results also show that average resource cost at maximum
+recovery declines as burned-wood value increases, from \$57.75/m$^3$ at a
+multiplier of 0.45 to \$25.53/m$^3$ at 0.85. Higher burned-wood value therefore
+reduces the subsidy and economic sacrifice needed to obtain the same physical
+recovery. The result supports a flexible subsidy policy that responds to
+market conditions rather than treating the baseline subsidy thresholds as
+universal values. These conclusions remain conditional on the calibrated price multipliers,
+costs, grade mix, and offer structure. The sensitivity analysis varies burned-
+wood value one factor at a time and does not propagate joint market or
+operational uncertainty.

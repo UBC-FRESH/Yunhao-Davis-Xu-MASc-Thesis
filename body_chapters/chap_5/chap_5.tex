@@ -1,68 +1,61 @@
 \chapter{Conclusion}
 \paragraph{}
-This thesis developed and evaluated an open-source principal--agent framework
+This thesis developed and evaluated an open-source principal-agent framework
 for post-wildfire salvage harvesting in the Williams Lake Timber Supply Area
 of British Columbia. The framework links full-TSA inventory preprocessing, WS3
-wood-supply scheduling, continuous principal and agent linear programs, annual
+wood-supply scheduling, continuous government and company linear programs, annual
 fire dynamics, and rolling-horizon state updates. The results demonstrate how
 government offers, private harvesting decisions, burned-wood decay, and
 subsidy policy interact over a long planning horizon.
 
 \section{Summary of Findings}
 \paragraph{}
-The first research question examined how the salvage subsidy affects agent
-behaviour and the principal's evaluated outcome. The subsidy experiment tested
-363 levels from \$23.80/m$^3$ to \$60.00/m$^3$. Salvage began at approximately
-\$23.90/m$^3$ and increased in discrete steps, reaching approximately 1.389
-million m$^3$ at \$53.90/m$^3$. However, the subsidy that maximized physical
-salvage did not maximize the adjusted principal value. At the baseline setting, the adjusted principal value was highest
-at approximately \$24.10/m$^3$, with a value of approximately \$455.43 million.
-The model produced approximately 36.21 million m$^3$ of green harvest and
-274,670 m$^3$ of burned-wood salvage at this subsidy.
+The first research question examined how the salvage subsidy affects realized
+salvage and the government's payment. Salvage began at approximately
+\$21.50/m$^3$ and increased in discrete steps, reaching 147,390 m$^3$ at
+\$24.10/m$^3$ and a maximum of 1,871,687 m$^3$ at \$53.90/m$^3$. Anticipated
+salvage remained 4,837,689 m$^3$ across the subsidy levels, while green harvest
+remained constant at 196,896,129 m$^3$. The results distinguish anticipated
+recovery from the volume companies actually salvaged and from the subsidy paid
+on realized recovery.
 \paragraph{}
-The second research question examined differences between principal and agent
-decisions. The principal controlled the available offer opportunities, while
-the agent selected economically feasible green-harvest and salvage responses.
-Green harvesting was broadly supported by the offer structure, whereas salvage
-was more selective. Across the first rolling-horizon step, 1,900 positive offer
-records, 1,900 positive green-harvest decisions, and 190 positive salvage
-decisions were recorded. Salvage was concentrated near the beginning of each
-10-year implementation window because early salvage is less affected by decay
-and discounting. The results demonstrate that an offer does not guarantee
-execution: the agent responds only when the salvage margin is sufficiently
-profitable.
+The second research question examined how the payment was divided among
+burned stumpage, additional company profit, and resource cost. At
+\$24.10/m$^3$, the realized payment was \$3.552 million, consisting of
+\$0.037 million in burned stumpage, \$0.035 million in additional company
+profit, and \$3.481 million in resource cost. At \$53.90/m$^3$, the payment was
+\$100.884 million, consisting of \$0.468 million, \$22.478 million, and
+\$77.938 million, respectively. Above \$53.90/m$^3$, resource cost and
+physical recovery remained unchanged while the additional subsidy became a
+transfer to companies.
 \paragraph{}
 The third research question examined rolling-horizon planning relative to the
-updated single-pass model. Both models used a 100-year horizon, ten-year
-implementation periods, and the same burned-inventory reset at decade
-boundaries. The rolling-horizon model produced 36.21 million m$^3$ of green
-harvest and 274,670 m$^3$ of salvage, while the single-pass model produced
-33.90 million m$^3$ of green harvest and 243,739 m$^3$ of salvage. The rolling
-model also produced higher adjusted principal and agent objective values. The
-comparison indicates that repeated re-optimization changes the timing and
-allocation of harvest opportunities when the burned-inventory boundary treatment
-is held constant.
+single-pass model. Both models used a 100-year horizon, ten-year implementation
+periods, and the same burned-inventory boundary treatment. Single pass produced
+7.08\% less green harvest at all three subsidy levels. Its salvage was
+0.61\% higher at \$24.10/m$^3$, 4.71\% lower at \$30.80/m$^3$, and 23.98\%
+lower at \$53.90/m$^3$. The planning objective was 7.86\%, 7.82\%, and 7.66\%
+lower under single pass, while the discounted company objective was 5.14\%,
+5.13\%, and 5.15\% lower. These results indicate that repeated
+re-optimization changes the timing and allocation of harvest opportunities.
 
 \section{Integrated Findings and Practical Implications}
 \paragraph{}
 The results provide three integrated findings. First, subsidy policy affects
 salvage through profitability thresholds rather than through a smooth linear
-response. Second, the principal's and agent's objectives are not automatically
-aligned. The principal values avoided burned-wood loss and recovered timber,
-whereas the agent is constrained by harvesting costs, transportation costs,
-stumpage, decay, and discounting. Third, planning architecture affects both
-physical outcomes and economic values. Rolling-horizon re-optimization allows
-the model to respond to updated inventory and fire outcomes and produced higher
-green harvest, burned salvage, and adjusted principal value in the reported
-comparison. These findings have practical implications for wildfire salvage policy. A
-subsidy should be evaluated against both the physical salvage response and the
-principal's adjusted value, rather than against salvage volume alone. Payments
-should be tied to burned timber actually salvaged, because an offer does not
-guarantee that the agent will execute the opportunity. The rolling-horizon
-structure is useful when adaptive decision-making is important, but the chosen
-planning architecture should reflect whether the primary policy goal is green
-timber supply, burned-wood recovery, economic value, or responsiveness to new
-information.
+response. Second, the government's and companies' objectives are not
+automatically aligned: the government values recovery and avoided burned-wood
+loss, while companies respond to prices, costs, decay, discounting, and subsidy
+margins. Third, planning architecture affects both physical outcomes and
+economic values. Rolling-horizon re-optimization produced more green harvest
+at all tested subsidy levels, while the salvage difference varied with the
+subsidy. These findings have practical implications for wildfire salvage
+policy. Subsidies should be evaluated using realized recovery, payment
+decomposition, total surplus, and the distinction between planning and payment
+accounts. Payments should be tied to burned timber actually salvaged, because
+an offer does not guarantee execution. The planning architecture should also
+reflect whether the primary policy goal is green timber supply, burned-wood
+recovery, economic value, or responsiveness to changing inventory.
 
 \section{Limitations}
 \paragraph{}
@@ -72,13 +65,12 @@ access, road networks, slope constraints, mill capacity, machine capacity, or
 stand-level binary selection. Wildfire is represented deterministically through
 development-type mean fire return intervals rather than stochastic fire
 events. Economic parameters, prices, costs, and burned-timber discounts are
-calibrated assumptions rather than observations of individual contractors. The current principal and agent problems are solved sequentially. The
-principal selects offers using its own offer-stage objective, and the agent
-then responds with a separate LP. The unadjusted principal objective does not
-receive the agent's realized salvage revenue; the adjusted principal value is
-therefore calculated after the optimization as a post-processing connection
-between the two stages. This adjustment improves interpretation but does not
-make the current formulation a fully integrated strategic optimization model. The rolling-horizon and single-pass comparisons also depend on the specified
+calibrated assumptions rather than observations of individual contractors. The
+current government and company problems are solved sequentially. The government
+selects offers using its planning objective, and companies then respond with a
+separate LP. The planning objective does not internalize the company's realized
+response, so the planning account and realized payment remain distinct. The
+rolling-horizon and single-pass comparisons also depend on the specified
 burned-inventory boundary treatment. In the reported comparison, both models
 reset burned inventory at each ten-year boundary. Alternative boundary
 assumptions could change the amount and timing of salvage. Finally, the framework requires
@@ -89,23 +81,22 @@ to those data and dependencies.
 
 \subsection{Bilevel Optimization}
 \paragraph{}
-The most important methodological extension is to formulate the principal--agent
-interaction as a true bilevel optimization problem. In the current model, the
-principal LP and agent LP are solved sequentially, but the principal objective
-does not explicitly anticipate or internalize the agent's realized response.
-A bilevel formulation would place the principal's offer and subsidy decisions
-in the upper-level problem and the agent's profit-maximizing harvest and salvage
-decisions in the lower-level problem.
-\paragraph{}
-This update could solve several current limitations. The principal would
-anticipate the agent's response when selecting offers and subsidies, the value
-of realized salvage could be incorporated directly into the upper-level
+The most important methodological extension is to formulate the government--
+company interaction as a true bilevel optimization problem. In the current
+model, the government and company LPs are solved sequentially, but the
+government planning objective does not explicitly anticipate or internalize
+the company's realized response. A bilevel formulation would place the
+government's offer and subsidy decisions in the upper-level problem and the
+company's profit-maximizing harvest and salvage decisions in the lower-level
+problem. This update could solve several current limitations. The government would
+anticipate the company's response when selecting offers and subsidies, the
+value of realized salvage could be incorporated directly into the upper-level
 objective, and incentive compatibility would become an explicit model
 condition rather than a post-processing interpretation. It could also represent
-the principal's choice of contracts, subsidy schedules, burned-volume targets,
-and timing rules while preserving the agent's operational constraints.
+the government's choice of contracts, subsidy schedules, burned-volume targets,
+and timing rules while preserving the company's operational constraints.
 \paragraph{}
-For a linear lower-level agent problem, the lower-level problem could be
+For a linear lower-level company problem, the lower-level problem could be
 replaced by its Karush--Kuhn--Tucker conditions or by primal--dual optimality
 conditions. Complementarity constraints could then be linearized with binary
 variables and sufficiently large bounds, or handled using a mathematical

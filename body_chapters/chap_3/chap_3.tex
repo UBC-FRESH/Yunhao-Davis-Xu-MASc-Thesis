@@ -3,250 +3,331 @@
 
 \subsection{Scenario setting}
 \paragraph{}
-The first scenario examined how the subsidy level affected the agent's optimal salvage-harvesting behaviour. The subsidy paid per cubic metre of burned timber actually salvaged was varied while all other model parameters were held constant. Subsidy levels ranged from \$23.80/m$^3$ to \$60.00/m$^3$ in increments of \$0.10/m$^3$, producing 363 tested subsidy levels. All reported model runs returned an optimal solution. Each subsidy level was evaluated using the same initial cohort state and the same principal--agent model configuration. The simulation used the rolling-horizon structure described in Chapter 2. At each decision step, WS3 was re-solved from the current cohort state, the principal selected offer fractions, and the agent solved for green-harvest and burned-wood salvage fractions. The selected decisions were then replayed in the order harvest, fire, salvage, and decay. The resulting cohort state was transferred to the next rolling-horizon step. Total salvage volume was calculated over the complete simulation, while first-step salvage volume was recorded separately to identify the immediate response to the subsidy.
+The first scenario examined how the subsidy level affected realized salvage and
+the government's payment. The subsidy paid per cubic metre of burned timber
+actually salvaged was varied while all other model parameters were held
+constant. The subsidy analysis used a 22-point main grid ranging from
+\$0.00/m$^3$ to \$80.00/m$^3$, supplemented by additional \$0.10/m$^3$ points
+around the salvage-activation interval. Each subsidy level was evaluated using
+the same initial cohort state, the same government and company model
+configuration, and the rolling-horizon
+structure described in Chapter 2. At each decision step, WS3 was re-solved
+from the current cohort state, the government selected offer fractions, and
+companies solved for green-harvest and burned-wood salvage volumes. The
+selected decisions were then replayed in the order harvest, fire, salvage, and
+decay. The resulting cohort state was transferred to the next rolling-horizon
+step. Anticipated salvage, realized salvage, planning objective, budgeted
+subsidy, paid subsidy, and the budget gap were recorded for each policy level.
 
 \subsection{Salvage response to the subsidy}
 \paragraph{}
-The agent's salvage-harvesting response increased as the subsidy level increased, as shown in Figure~\ref{fig:subsidy_response}. At the lowest tested subsidy of \$23.80/m$^3$, no burned timber was salvaged. Salvage harvesting began at \$23.90/m$^3$, when total salvage reached approximately 59,505 m$^3$. At \$24.10/m$^3$, total salvage increased to approximately 274,670 m$^3$. The response was stepwise rather than linear. Total salvage increased to approximately 518,271 m$^3$ at \$30.80/m$^3$, 731,062 m$^3$ at \$36.30/m$^3$, 874,595 m$^3$ at \$40.60/m$^3$, and 1,162,096 m$^3$ at \$46.90/m$^3$. The maximum total salvage volume was approximately 1,389,422 m$^3$, reached at \$53.90/m$^3$. Further subsidy increases did not produce additional salvage within the tested range. The maximum first-step salvage volume was approximately 186,845 m$^3$, reached at approximately \$53.50/m$^3$. The difference between the total and first-step responses indicates that changes in salvage volume accumulated across successive rolling-horizon steps.
-
+The realized salvage response was stepwise rather than linear, as shown in
+Figure~\ref{fig:subsidy_response}. At \$21.40/m$^3$, companies salvaged no
+burned timber. Salvage began at \$21.50/m$^3$, when realized recovery reached
+5,716 m$^3$, or 0.12\% of the 4,837,689 m$^3$ anticipated recovery. At
+\$24.00/m$^3$, realized salvage increased to 76,026 m$^3$, equivalent to
+1.57\% of anticipated salvage. At \$24.10/m$^3$, recovery increased to
+147,390 m$^3$, or 3.05\% of anticipated salvage, and reached 167,262 m$^3$,
+or 3.46\%, at \$25.00/m$^3$. These changes illustrate the threshold nature
+of the response: the subsidy can increase recovery in discrete steps rather
+than continuously. The next substantial step occurred at \$30.80/m$^3$, when realized salvage
+reached 350,988 m$^3$, or 7.26\% of anticipated salvage. Recovery then
+increased to 610,798 m$^3$ (12.63\%) at \$40.00/m$^3$ and 1,487,059 m$^3$
+(30.74\%) at \$50.00/m$^3$. At \$53.90/m$^3$, realized salvage reached
+1,871,687 m$^3$, representing 38.69\% of anticipated salvage. Further subsidy
+increases did not produce additional recovery through \$80.00/m$^3$; the
+realized salvage and its percentage of anticipated salvage remained unchanged.
+Government-anticipated salvage remained 4,837,689 m$^3$ at every
+subsidy and is shown in
+Figure~\ref{fig:anticipated_salvage}.
 \input{body_chapters/chap_3/subsidy_response}
-
-\subsection{Green harvest and objective values}
-\paragraph{}
-Green-harvest volume remained constant at approximately 36.21 million m$^3$ across all subsidy levels. Thus, under the tested conditions, the subsidy affected burned-wood salvage decisions but did not change the green-harvest volume, as shown in Figure~\ref{fig:green_harvest_subsidy}. The agent's objective value increased from approximately 407.38 million at \$23.80/m$^3$ to approximately 419.48 million at \$60.00/m$^3$, as shown in Figure~\ref{fig:agent_objective_subsidy}. In contrast, the principal's unadjusted objective value decreased from approximately 451.57 million to approximately 420.00 million over the same subsidy range, as shown in Figure~\ref{fig:principal_unadjusted_subsidy}. This result reflects the increasing subsidy expenditure associated with higher salvage volumes.
-\paragraph{}
-The adjusted principal objective is calculated after the principal LP and agent
-LP have been solved. It assigns the green stumpage rate to recovered burned
-timber:
-\begin{equation}
-Z_{\mathrm{adjusted}}
- = Z_{\mathrm{principal}} + s^{\mathrm{green}}V_{\mathrm{salvage}},
-\end{equation}
-where $Z_{\mathrm{principal}}$ is the reported unadjusted principal objective,
-$s^{\mathrm{green}}=15\,\$/\mathrm{m}^3$ is the green stumpage rate, and
-$V_{\mathrm{salvage}}$ is the total volume of burned timber actually salvaged.
-This adjustment is a post-processing valuation of recovered burned timber, not
-an additional subsidy payment or a separate LP objective. The highest adjusted principal objective appeared at a subsidy of \$24.10/m$^3$, as shown in Figure~\ref{fig:principal_adjusted_subsidy}. Therefore, the subsidy that produced the highest adjusted principal objective was not the subsidy that produced the highest salvage volume.
-At the selected subsidy of $24.10/\mathrm{m}^3$, the adjustment is
-\begin{equation}
-15\,\$/\mathrm{m}^3 \times 274,670.23\;\mathrm{m}^3
- = \$4,120,053.39.
-\end{equation}
-The adjusted principal objective is therefore
-\begin{equation}
-\$451,305,380.28 + \$4,120,053.39
- = \$455,425,433.68.
-\end{equation}
-
-
-\input{body_chapters/chap_3/objective_values_figures}
+\input{body_chapters/chap_3/anticipated_salvage}
 \newpage
-\subsection{Summary of findings}
+\subsection{Green harvest and planning objective}
 \paragraph{}
-Across the 363 tested subsidy levels, salvage began at approximately
-\$23.90/m$^3$ and increased stepwise to a maximum of approximately 1.39 million
-m$^3$ at \$53.90/m$^3$. Green-harvest volume was unchanged across the tested
-range. The adjusted principal value, however, was highest at \$24.10/m$^3$.
-Thus, the subsidy that maximized physical salvage did not maximize the adjusted
-principal value.
+Green-harvest volume remained constant at 196,896,129 m$^3$ across all subsidy
+levels represented in Table~\ref{tab:q1}. Under the tested conditions, the
+subsidy therefore changed realized burned-wood salvage without changing green
+harvest. The government planning objective declined from $2,920.288$ million at zero
+subsidy to $2,533.273$ million at $80.00/\mathrm{m}^3$. At the first
+substantial recovery level of $24.10/\mathrm{m}^3$, the planning objective was
+$2,803.700$ million, the budgeted subsidy was $116.588$ million, and the
+realized payment was only $3.552$ million. The difference between budgeted and
+realized subsidy reflects the difference between anticipated salvage and
+realized recovery. The planning objective also declined on subsidy plateaus. For example,
+realized salvage was unchanged between $53.90/\mathrm{m}^3$ and
+$80.00/\mathrm{m}^3$, but the planning objective declined from $2,659.537$
+million to $2,533.273$ million as the budgeted and realized subsidy rates
+increased. 
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\caption{Government plan, green harvest, and realized payment by subsidy level. All values are 100-year totals.}
+\label{tab:q1}
+\makebox[\textwidth][c]{%
+\begin{tabular}{>{\centering\arraybackslash}p{1.3cm}>{\centering\arraybackslash}p{1.5cm}>{\centering\arraybackslash}p{1.5cm}>{\centering\arraybackslash}p{1.7cm}>{\centering\arraybackslash}p{1.4cm}>{\centering\arraybackslash}p{1.6cm}>{\centering\arraybackslash}p{1.2cm}>{\centering\arraybackslash}p{1.3cm}>{\centering\arraybackslash}p{1.5cm}}
+\toprule
+Subsidy & Anticipated & Realized & Realized/ & Green & Planning & Budgeted & Paid & Budget \\
+(\$/m$^3$) & salvage & salvage & anticipated & harvest & objective & subsidy & subsidy & gap \\
+ & (m$^3$) & (m$^3$) & (\%) & (m$^3$) & (\$M) & (\$M) & (\$M) & (\$M) \\
+\midrule
+0.00 & 4,837,689 & 0 & 0.00 & 196,896,129 & 2,920.288 & 0.000 & 0.000 & 0.000 \\
+21.50 & 4,837,689 & 5,716 & 0.12 & 196,896,129 & 2,816.278 & 104.010 & 0.123 & 103.887 \\
+24.00 & 4,837,689 & 76,026 & 1.57 & 196,896,129 & 2,804.184 & 116.105 & 1.825 & 114.280 \\
+24.10 & 4,837,689 & 147,390 & 3.05 & 196,896,129 & 2,803.700 & 116.588 & 3.552 & 113.036 \\
+25.00 & 4,837,689 & 167,262 & 3.46 & 196,896,129 & 2,799.346 & 120.942 & 4.182 & 116.761 \\
+30.80 & 4,837,689 & 350,988 & 7.26 & 196,896,129 & 2,771.287 & 149.001 & 10.810 & 138.190 \\
+40.00 & 4,837,689 & 610,798 & 12.63 & 196,896,129 & 2,726.781 & 193.508 & 24.432 & 169.076 \\
+50.00 & 4,837,689 & 1,487,059 & 30.74 & 196,896,129 & 2,678.404 & 241.884 & 74.353 & 167.531 \\
+53.90 & 4,837,689 & 1,871,687 & 38.69 & 196,896,129 & 2,659.537 & 260.751 & 100.884 & 159.867 \\
+60.00 & 4,837,689 & 1,871,687 & 38.69 & 196,896,129 & 2,630.027 & 290.261 & 112.301 & 177.960 \\
+80.00 & 4,837,689 & 1,871,687 & 38.69 & 196,896,129 & 2,533.273 & 387.015 & 149.735 & 237.280 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
 
-\section{Scenario 2: Principal--Agent Objective Comparison}
+\newpage
+\section{Scenario 2: Salvage Subsidy Payment Decomposition}
 
 \subsection{Scenario setting}
 \paragraph{}
-The second scenario examined how differences between the principal's and agent's objectives influenced post-wildfire salvage-harvesting decisions. The subsidy level was set at \$24.10/m$^3$, which was identified in Scenario 1 as the level producing the highest adjusted principal objective. The model was run using a 100-year rolling-horizon simulation. The implementation period was divided into ten successive 10-year steps. At each step, WS3 was re-solved using the current cohort state and a 15-period planning horizon. The principal then selected offer fractions, and the agent selected green-harvest and burned-wood salvage fractions within those offers. The decisions were subsequently replayed through the annual harvest, fire, salvage, and decay sequence before the cohort state was transferred to the next step.
+The second scenario used the same calibrated inventory, fire assumptions,
+economic parameters, 100-year planning horizon, and ten successive 10-year
+rolling-horizon windows as the subsidy analysis for Scenario 1. At
+each rolling-horizon step, WS3 was re-solved from the current cohort state,
+government offers were determined, company harvest and salvage responses were
+selected, and the resulting decisions were replayed through harvest, fire,
+salvage, and decay. The policy levels examined in this scenario were the
+representative subsidy levels carried forward from the Scenario 1
+analysis. The focus then shifted from the physical salvage response to how the
+realized subsidy payment was divided among burned stumpage returned to the
+government, additional company profit, and resource cost. The government and
+company accounts were evaluated on the same 100-year, undiscounted base-year
+basis.
 
-\subsection{Overall objective values and harvest volumes}
+\subsection{Payment outcomes}
 \paragraph{}
-The run returned an optimal solution. Across the 100-year simulation, the total
-green-harvest volume was 36,213,823.85 m$^3$, while the total burned-wood
-salvage volume was 274,670.23 m$^3$. At the selected subsidy, the adjusted
-principal value was approximately $455.43$ million, while the agent objective
-value was approximately $407.38$ million in base-year terms. The adjusted
-principal value accounts for the principal's offer-stage outcome and the
-post-processing value assigned to recovered burned timber. The step-level
-objective values are shown in Figure~\ref{fig:scenario2_objectives}.
+The payment decomposition was evaluated at subsidy levels of \$24.10, \$30.80,
+\$53.90, \$60.00, and \$80.00 per cubic metre. For each level, the realized
+payment was separated into three components. First, burned stumpage,
+$s^bS^r$, is the stumpage revenue associated with realized salvage and is
+returned to the government. Second, additional company profit, $A-A_0$, is the
+increase in undiscounted company profit relative to the zero-subsidy case. It
+measures the gain received by companies from the subsidy after accounting for
+the modeled product revenues, harvesting costs, transport costs, stumpage, and
+salvage subsidy. Third, resource cost, $J_0-J$, is the reduction in total
+surplus relative to zero subsidy, where $J=F+A$. It represents the net economic
+resources used or lost through salvage operations, including operating costs,
+burned-wood value loss, decay, timing, and related opportunity costs. Together, the three components satisfy
+the payment identity
+\[
+\gamma S^r=s^bS^r+(A-A_0)+(J_0-J),
+\]
+and account for the realized subsidy paid on the volume actually salvaged.
+The numerical decomposition is reported in Table~\ref{tab:q2_payment_split}
+and illustrated in Figure~\ref{fig:payment_split}.
 
-\input{body_chapters/chap_3/scenario2_objectives}
+\input{body_chapters/chap_3/payment_split}
 
-\subsection{Principal offers and agent responses}
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Payment decomposition across subsidy levels. All values are 100-year totals.}
+\label{tab:q2_payment_split}
+\makebox[\textwidth][c]{%
+\begin{tabular}{>{\centering\arraybackslash}p{1.3cm}>{\centering\arraybackslash}p{1.5cm}>{\centering\arraybackslash}p{1.5cm}>{\centering\arraybackslash}p{1.7cm}>{\centering\arraybackslash}p{1.4cm}>{\centering\arraybackslash}p{1.6cm}>{\centering\arraybackslash}p{1.2cm}>{\centering\arraybackslash}p{1.3cm}>{\centering\arraybackslash}p{1.5cm}}
+\toprule
+\shortstack[c]{\strut Subsidy\\\strut(\$/m$^3$)\\\strut} & \shortstack[c]{\strut $F$\\\strut(\$M)\\\strut} & \shortstack[c]{\strut $A$\\\strut(\$M)\\\strut} & \shortstack[c]{\strut $J$\\\strut(\$M)\\\strut} & \shortstack[c]{\strut Payment\\\strut(\$M)\\\strut} & \shortstack[c]{\strut Burned\\\strut stumpage\\\strut} & \shortstack[c]{\strut Company\\\strut gain\\\strut} & \shortstack[c]{\strut Resource\\\strut cost\\\strut} & \shortstack[c]{\strut Company\\\strut share\\\strut(\%) } \\
+\midrule
+24.10 & 2,949.927 & 6,051.829 & 9,001.756 & 3.552 & 0.037 & 0.035 & 3.481 & 0.97 \\
+30.80 & 2,942.719 & 6,052.962 & 8,995.681 & 10.810 & 0.088 & 1.167 & 9.556 & 10.79 \\
+53.90 & 2,853.026 & 6,074.273 & 8,927.299 & 100.884 & 0.468 & 22.478 & 77.938 & 22.28 \\
+60.00 & 2,841.609 & 6,085.690 & 8,927.299 & 112.301 & 0.468 & 33.895 & 77.938 & 30.18 \\
+80.00 & 2,804.175 & 6,123.124 & 8,927.299 & 149.735 & 0.468 & 71.329 & 77.938 & 47.64 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\subsection{Changes in economic accounts}
 \paragraph{}
-The principal's offers and the agent's responses varied across the rolling-horizon steps, as shown in Figure~\ref{fig:scenario2_offer_response}. During the first 10-year step, 1,900 positive offer records were generated. The agent made 1,900 positive green-harvest decisions and 190 positive salvage decisions during the same step. Across all ten steps, there were 8,603 positive principal offer records, of which 6,060 included a positive green-harvest decision and 606 included a positive burned-wood-salvage decision. These normalized decision-record comparisons are shown in Figures~\ref{fig:scenario2_green_selection} and~\ref{fig:scenario2_burned_selection}. The number of positive green-harvest decisions generally declined in later steps, while salvage decisions continued throughout the simulation. The agent did not respond to the principal's offers with a uniform harvesting pattern. Instead, it selected different green-harvest and salvage fractions across cohorts and years. This demonstrates that the principal controls the principal's offer opportunities, while the agent retains discretion over the operational response within those opportunities.
+Across the subsidy levels in Table~\ref{tab:q2_payment_split}, the government
+fiscal position declined from \$2,949.927 million at \$24.10/m$^3$ to
+\$2,942.719 million at \$30.80/m$^3$, \$2,853.026 million at
+\$53.90/m$^3$, and \$2,804.175 million at \$80.00/m$^3$. In contrast,
+undiscounted company profit increased from \$6,051.829 million at
+\$24.10/m$^3$ to \$6,052.962 million at \$30.80/m$^3$, \$6,074.273 million
+at \$53.90/m$^3$, and \$6,123.124 million at \$80.00/m$^3$. Total surplus
+declined from \$9,001.756 million at \$24.10/m$^3$ to \$8,995.681 million at
+\$30.80/m$^3$ and \$8,927.299 million at \$53.90/m$^3$. It remained at
+\$8,927.299 million at both \$60.00/m$^3$ and \$80.00/m$^3$. The payment components also changed as the subsidy increased. At
+\$24.10/m$^3$, the additional company-profit component was only \$0.035
+million, representing 0.97\% of the realized payment, while the resource-cost
+component was \$3.481 million. At \$30.80/m$^3$, the company-profit component
+increased to \$1.167 million, or 10.79\% of the payment, and the resource-cost
+component increased to \$9.556 million. At \$53.90/m$^3$, the corresponding
+values were \$22.478 million and 22.28\%, with a resource cost of \$77.938
+million. At the two higher subsidy levels, the resource cost and burned
+stumpage components remained unchanged, while the additional company-profit
+component increased to \$33.895 million at \$60.00/m$^3$ and \$71.329 million
+at \$80.00/m$^3$. The resource-cost frontier is summarized in Table~\ref{tab:baseline_resource_cost}. The first substantial recovery target, 147,390 m$^3$ at \$24.10/m$^3$, had an average resource cost of \$23.62/m$^3$. The average resource cost at 350,988 m$^3$ was \$27.23/m$^3$, and the average resource cost at maximum recovery, 1,871,687 m$^3$, was \$41.64/m$^3$. These values describe the cumulative modeled resource cost per recovered cubic metre rather than the gross subsidy payment.
 
-\input{body_chapters/chap_3/scenario2_offer_response}
-\input{body_chapters/chap_3/scenario2_selection_pies}
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\caption{Baseline resource-cost frontier. All values are 100-year totals.}
+\label{tab:baseline_resource_cost}
+\makebox[\textwidth][c]{%
+\begin{tabular}{ccccc}
+\toprule
+Recovery target & Subsidy & Realized salvage & Resource cost & Average cost \\
+ & (\$/m$^3$) & (m$^3$) & (\$M) & (\$/m$^3$) \\
+\midrule
+First substantial recovery & 24.10 & 147,390 & 3.481 & 23.62 \\
+Intermediate recovery target & 30.80 & 350,988 & 9.556 & 27.23 \\
+Maximum recovery target & 53.90 & 1,871,687 & 77.938 & 41.64 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
 
-\subsection{Harvesting timing}
-\paragraph{}
-Green harvesting occurred throughout the 100-year implementation period. Within each 10-year rolling step, green-harvest volumes were generally higher during the earlier years and lower in the final year. For example, during the first step, green-harvest volume was approximately 500,396 m$^3$ per year for the first nine years and approximately 342,918 m$^3$ in the final year. Burned-wood salvage was concentrated at the beginning of each rolling-horizon step, as shown in Figure~\ref{fig:scenario2_timing}. During the first step, 36,782.75 m$^3$ of burned timber was salvaged in the first year, with no additional salvage recorded during the remaining nine years. This pattern was repeated in the later steps. Salvage volume declined from approximately 36,783 m$^3$ in the first step to approximately 20,316 m$^3$ in the tenth step.
 
-\input{body_chapters/chap_3/scenario2_timing}
-
-
-\subsection{Summary}
-\paragraph{}
-At the selected subsidy, green harvest occurred throughout the implementation
-period, whereas salvage was selective and concentrated near the beginning of
-each 10-year implementation window. The principal determined the opportunities
-available to the agent, but the agent selected only the economically feasible
-green-harvest and salvage fractions. Both adjusted principal value and agent
-objective value declined across the rolling-horizon steps as available inventory
-was reduced.
 
 \section{Scenario 3: Rolling-Horizon Analysis}
 
 \subsection{Scenario setting}
 \paragraph{}
-The third scenario examined how the rolling-horizon structure affected harvesting decisions and overall model outcomes. The rolling-horizon results were taken at the selected subsidy level of \$24.10/m$^3$. These results were compared with the updated 100-year single-pass simulation. Both simulations covered a 100-year implementation period and used a 10-year implementation period for reporting. The rolling-horizon model re-solved WS3, the principal problem, and the agent problem at each successive 10-year step using the updated cohort state. In contrast, the single-pass model optimized the 100-year simulation without successive rolling-horizon re-solutions. Both configurations reset unsalvaged burned inventory at each 10-year boundary. The comparison therefore isolates the effect of repeated re-optimization and state updating under a common burned-inventory boundary treatment.
+The third scenario examined how the rolling-horizon structure affected
+harvesting decisions and overall model outcomes. The comparison used subsidy
+levels of \$24.10, \$30.80, and \$53.90/m$^3$ and compared the 100-year
+rolling-horizon simulation with the corresponding single-pass simulation. Both
+configurations used the same initial burned inventory and boundary rule. The
+rolling-horizon structure was also used in Scenarios 1 and 2. At each ten-year
+boundary, WS3, the government model, and the company model were re-solved from
+the updated cohort state, and only the next implementation window was passed
+to the annual fire replay. In the single-pass method, the coupled WS3,
+government, and company models were solved once from the initial state for the
+full evaluation horizon. The resulting schedule was then applied without
+mid-horizon re-solving of the forest estate or economic models. Thus, the
+single-pass configuration provides a committed planning benchmark, whereas
+the rolling-horizon configuration incorporates state updating and repeated
+planning decisions. Differences are reported as single pass minus rolling
+horizon.
 
-\subsection{Comparison of total harvest volumes}
+\subsection{Comparison of total harvest volumes and area burned}
 \paragraph{}
-The rolling-horizon model produced 36,213,823.85 m$^3$ of green harvest and 274,670.23 m$^3$ of burned-wood salvage. The updated single-pass model produced 33,901,969.48 m$^3$ of green harvest and 243,738.87 m$^3$ of burned-wood salvage. Relative to the single-pass baseline, the rolling-horizon model produced approximately 2.31 million m$^3$ more green harvest, an increase of 6.8\%, and approximately 30,931 m$^3$ more burned-wood salvage, an increase of 12.7\%. These differences reflect repeated re-optimization and state updating under the common burned-inventory boundary treatment. Table~\ref{tab:scenario3_total_comparison} summarizes the total-volume and objective-value differences between the two planning structures.
+At all three subsidy levels, the rolling-horizon model produced 196,896,129
+m$^3$ of green harvest, while the single-pass model produced 182,961,853
+m$^3$. Thus, single pass produced 7.08\% less green harvest at each subsidy.
+Rolling-horizon realized salvage was 147,390 m$^3$, 350,988 m$^3$, and
+1,871,687 m$^3$ at the three subsidy levels, compared with 148,286 m$^3$,
+334,449 m$^3$, and 1,422,797 m$^3$ under single pass. The resulting salvage
+differences were +0.61\%, --4.71\%, and --23.98\%, respectively. These
+differences reflect the combined effects of schedule commitment, state
+updating, and repeated re-optimization under the common boundary treatment. The cumulative area burned was 2,514,934 ha under the rolling-horizon
+model and 2,516,080 ha under the single-pass model. Single pass therefore
+recorded 1,146 ha more burned area, a difference of approximately 0.05\%.
+Table~\ref{tab:scenario3_total_comparison} summarizes the outcomes.
+The comparative harvest, salvage, and burned-area results are illustrated in
+Figure~\ref{fig:q3_comparison}.
 
 \input{body_chapters/chap_3/scenario3_total_comparison}
-
-\subsection{Harvesting timing and decadal patterns}
-\paragraph{}
-The rolling-horizon model produced a relatively stable green-harvest schedule that declined over successive steps. Green-harvest volume decreased from approximately 4.85 million m$^3$ in the first step to approximately 2.49 million m$^3$ in the tenth step. Burned-wood salvage was concentrated near the beginning of each rolling-horizon step, with step-level volumes ranging from approximately 20,302 m$^3$ to 36,783 m$^3$. The single-pass simulation showed a different green-harvest pattern. Green-harvest volume generally declined across the early steps but increased again in the later steps, reaching approximately 3.06 million m$^3$ in the tenth step. Burned-wood salvage ranged from approximately 15,966--36,783 m$^3$ per step. Because both models use the same reset treatment, the remaining differences arise from the rolling model's repeated re-optimization and state updating relative to the single-pass model's one-time solution.
+\input{body_chapters/chap_3/q3_comparison}
 
 \subsection{Objective-function outcomes}
+\paragraph{}
+At \$24.10/m$^3$, the government planning objective was \$2,803.700 million
+under the rolling-horizon model and \$2,588.897 million under the single-pass
+model. The discounted company objective was \$2,162.366 million under rolling
+horizon and \$2,051.296 million under single pass. At \$30.80/m$^3$, the
+corresponding planning objectives were \$2,771.287 million and \$2,560.210
+million, while the discounted company objectives were \$2,162.769 million and
+\$2,051.687 million. At \$53.90/m$^3$, the planning objectives were
+\$2,659.537 million and \$2,461.306 million, and the discounted company
+objectives were \$2,169.918 million and \$2,058.100 million. Using the single-pass-minus-rolling-horizon convention, the planning objective
+was 7.86\%, 7.82\%, and 7.66\% lower under single pass at the three subsidy
+levels. The discounted company objective was 5.14\%, 5.13\%, and 5.15\%
+lower, respectively. These objective comparisons are also shown in
+Figure~\ref{fig:q3_comparison}.
 
-The reported principal objective value was approximately 451.31 million for the rolling-horizon model and approximately 398.61 million for the updated single-pass model. The corresponding adjusted principal values were approximately 455.43 million and 402.27 million, respectively. The reported agent objective value was approximately 407.38 million for the rolling-horizon model and approximately 382.34 million for the updated single-pass model. The rolling-horizon model therefore produced higher reported and adjusted principal values, as well as a higher agent objective. The adjusted principal value was approximately 53.16 million higher under the rolling-horizon structure, while the agent objective was approximately 25.04 million higher. These results indicate that adaptive re-optimization affects the reported economic outcomes.
 
 
-
-\subsection{Summary of rolling-horizon effects}
-
-The comparison shows that the rolling-horizon and single-pass configurations produced different harvesting compositions and timings. Relative to the single-pass model, the rolling-horizon model produced 6.8\% more green harvest and 12.7\% more burned-wood salvage. Salvage volume was concentrated near the beginning of each implementation window, while green-harvest timing differed across the two configurations. The rolling-horizon model also produced higher reported and adjusted principal values and a higher agent objective. With the same burned-inventory reset applied to both configurations, these differences reflect the effect of repeated re-optimization and state updating.
 
 
 \section{Sensitivity Analysis}
+\subsection{Scenario setting}
 \paragraph{}
-The sensitivity analysis evaluates the robustness of the subsidy response and
-the adjusted principal value to the assumed value of burned timber. The
-analysis uses one-at-a-time scenario sweeps: only the parameter being tested is
-changed, while the inventory, planning structure, fire multiplier, costs,
-stumpage rates, and solver configuration remain fixed. All sensitivity runs
-returned an optimal solution.
-
-\subsection{Subsidy sensitivity}
-\paragraph{}
-The analysis tested 363 subsidy levels from \$23.80/m$^3$ to \$60.00/m$^3$ in
-increments of \$0.10/m$^3$, using a burned-timber price discount of 0.65. The
-subsidy affected burned-wood salvage while green harvest remained approximately
-constant at 36.21 million m$^3$. Salvage began at approximately
-\$23.90/m$^3$ and reached its maximum of approximately 1.389 million m$^3$ at
-\$53.90/m$^3$. The adjusted principal value was calculated for every subsidy level using
-\(Z_{\mathrm{adjusted}}=Z_{\mathrm{principal}}+s^{green}V_{\mathrm{salvage}}\).
-It was highest at approximately \$455.43 million at a subsidy of
-\$24.10/m$^3$. Thus, the subsidy that maximized the adjusted principal value
-was substantially lower than the subsidy that maximized physical salvage
-volume. This difference demonstrates that increasing salvage recovery does not
-necessarily improve the principal's evaluated outcome once subsidy expenditure
-and recovered-timber value are considered together.
-
-\subsection{Adjusted-principal valuation sensitivity}
-\paragraph{}
-The subsidy sweep also evaluates the sensitivity of
-the adjusted principal value to the value assigned to recovered burned timber.
-Nine valuation rates were tested from \$10/m$^3$ to \$50/m$^3$ in \$5/m$^3$
-increments: \$10, \$15, \$20, \$25, \$30, \$35, \$40, \$45, and
-\$50/m$^3$.
-The \$15/m$^3$ case is the baseline adjustment used elsewhere in this thesis.
-Each valuation rate was evaluated over the same 363 subsidy levels, while the
-burned-timber price discount remained 0.65. At valuation rates of \$10, \$15, and \$20/m$^3$, the highest adjusted
-principal values occurred at a subsidy of approximately \$24.10/m$^3$, with
-values of approximately \$454.05 million, \$455.43 million, and \$456.80
-million, respectively. When the recovered-timber valuation increased to
-\$25/m$^3$, the adjusted-value-maximizing subsidy shifted to approximately
-\$49.40/m$^3$, producing an adjusted value of approximately \$461.23 million.
-At \$30/m$^3$, the maximizing subsidy shifted further to approximately
-\$51.20/m$^3$, with an adjusted value of approximately \$467.93 million. At
-valuation rates of \$35/m$^3$, \$40/m$^3$, \$45/m$^3$, and \$50/m$^3$, the
-maximizing subsidies were approximately \$51.20/m$^3$, \$52.40/m$^3$,
-\$52.40/m$^3$, and \$52.40/m$^3$, with adjusted values of approximately
-\$474.64 million, \$481.44 million, \$488.29 million, and \$495.14 million,
-respectively. Table~\ref{tab:adjusted_valuation_sensitivity} reports the associated salvage
-volume at the subsidy that maximized the adjusted principal value. The table
-shows that higher recovered-timber valuation can make a substantially larger
-salvage response preferable from the principal's adjusted-value perspective.
-
+The sensitivity analysis evaluated the robustness of the salvage response to
+the assumed burned-wood price. Five burned-price multipliers, 0.45, 0.55,
+0.65, 0.75, and 0.85, were examined in one-at-a-time scenario runs. For each
+multiplier, the analysis evaluated the 49-point full subsidy grid, including
+the additional $0.10/\mathrm{m}^3$ points used to resolve the activation
+interval for the baseline burned-price setting. All other inputs were held
+constant, including the inventory bridge, WS3 configuration, 100-year planning
+horizon, ten-year rolling-horizon windows, fire-rate multiplier, decay rate,
+harvesting and transport costs, stumpage rates, discount rate, and solver
+settings. Each scenario therefore ran the complete WS3--government--company
+pipeline, replayed the annual harvest, fire, salvage, and decay sequence, and
+recorded realized salvage, anticipated salvage, subsidy payment, planning
+objective, government fiscal position, company profit, total surplus, and
+resource cost. The
+final results use the summary in Table~\ref{tab:burned_discount_sensitivity}
+and the 49-point full grid used to resolve the sensitivity response. Figures~\ref{fig:sensitivity_activation} and~\ref{fig:sensitivity_resource_cost}
+show the sensitivity response, and Table~\ref{tab:burned_discount_sensitivity}
+summarizes the results.
+\input{body_chapters/chap_3/sensitivity}
 \begin{table}[H]
 \centering
-\caption{Adjusted-principal valuation sensitivity and associated salvage volume}
-\label{tab:adjusted_valuation_sensitivity}
-\makebox[\textwidth][c]{%
-\begin{tabular}{cccc}
-\toprule
-\textbf{Valuation rate (\$/m$^3$)} & \textbf{Subsidy (\$/m$^3$)} &
-\textbf{Adjusted value (\$ million)} & \textbf{Salvage (m$^3$)} \\
-\midrule
-10 & 24.10 & 454.05 & 274,670 \\
-15 & 24.10 & 455.43 & 274,670 \\
-20 & 24.10 & 456.80 & 274,670 \\
-25 & 49.40 & 461.23 & 1,279,279 \\
-30 & 51.20 & 467.93 & 1,341,861 \\
-35 & 51.20 & 474.64 & 1,341,861 \\
-40 & 52.40 & 481.44 & 1,370,236 \\
-45 & 52.40 & 488.29 & 1,370,236 \\
-50 & 52.40 & 495.14 & 1,370,236 \\
-\bottomrule
-\end{tabular}
-}
-\end{table}
-
-\subsection{Burned-timber price-discount sensitivity}
-\paragraph{}
-Five burned-price discounts were tested: 0.45, 0.55, 0.65, 0.75, and 0.85. Each discount level
-was combined with the same 363 subsidy levels, producing 1,815 completed
-scenario runs. The adjusted principal value was calculated for each run using
-the realized salvage volume and the green stumpage valuation described above.
-Table~\ref{tab:burned_discount_sensitivity} summarizes the adjusted-value
-maximizing subsidy and value for each burned-price discount.
-\begin{table}[H]
-\centering
-\caption{Burned-price-discount sensitivity summary}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{7pt}
+\caption{Burned-price sensitivity summary. Volumes, area values, and dollar amounts are 100-year totals.}
 \label{tab:burned_discount_sensitivity}
 \makebox[\textwidth][c]{%
-\begin{tabular}{ccc}
+\begin{tabular}{ccccccc}
 \toprule
-\textbf{Discount} & \textbf{Subsidy maximizing adjusted value (\$)} &
-\textbf{Adjusted value (\$ million)} \\
+\shortstack[c]{\strut Multiplier\\\strut\\\strut} & \shortstack[c]{\strut Activation\\\strut interval\\\strut} & \shortstack[c]{\strut First substantial\\\strut subsidy\\\strut} & \shortstack[c]{\strut Maximum\\\strut recovery (m$^3$)\\\strut} & \shortstack[c]{\strut Subsidy at\\\strut maximum\\\strut} & \shortstack[c]{\strut Resource cost\\\strut(\$M)\\\strut} & \shortstack[c]{\strut Average cost\\\strut(\$/m$^3$)\\\strut} \\
 \midrule
-0.45 & 23.80 & 473.13 \\
-0.55 & 23.80 & 462.35 \\
-0.65 & 24.10 & 455.43 \\
-0.75 & 27.30 & 448.70 \\
-0.85 & 24.20 & 443.36 \\
+0.45 & 40.00--53.90 & 53.90 & 1,871,687 & 70.00 & 108.092 & 57.75 \\
+0.55 & 30.80--40.00 & 40.00 & 1,871,687 & 65.00 & 93.015 & 49.70 \\
+0.65 & 21.40--21.50 & 24.10 & 1,871,687 & 53.90 & 77.938 & 41.64 \\
+0.75 & 0.00--15.00 & 15.00 & 1,871,687 & 53.90 & 62.861 & 33.59 \\
+0.85 & 0.00 (active) & 15.00 & 1,871,687 & 53.90 & 47.791 & 25.53 \\
 \bottomrule
 \end{tabular}
 }
 \end{table}
-
-The adjusted-value-maximizing subsidy changed with the burned-timber price
-discount. At discounts of 0.45 and 0.55, the highest adjusted principal value
-occurred at the lowest tested subsidy of \$23.80/m$^3$, with adjusted values of
-approximately \$473.13 million and \$462.35 million, respectively. At the
-baseline discount of 0.65, the maximum was approximately \$455.43 million at
-\$24.10/m$^3$. At discounts of 0.75 and 0.85, the adjusted-value-maximizing
-subsidies were approximately \$27.30/m$^3$ and \$24.20/m$^3$, with adjusted
-values of approximately \$448.70 million and \$443.36 million, respectively. The subsidy that maximized physical salvage also changed with the burned-price
-discount. The maximum-salvage subsidy was approximately \$59.70/m$^3$ at a
-discount of 0.45, \$59.80/m$^3$ at 0.55, \$53.90/m$^3$ at 0.65,
-\$47.60/m$^3$ at 0.75, and \$41.40/m$^3$ at 0.85. These results show that
-higher burned-timber value reduces the subsidy required to activate and maximize
-salvage, while the principal's preferred subsidy depends on both the value of
-recovered timber and the cost of the subsidy.
-
-\subsection{Sensitivity-analysis summary}
+\subsection{Sensitivity analysis result}
 \paragraph{}
-The sensitivity results support four conclusions. First, the agent's salvage
-response is highly dependent on the subsidy and follows a threshold-based,
-stepwise pattern. Second, the adjusted principal value is not maximized by the
-subsidy that produces the greatest physical salvage volume. Third, the preferred
-subsidy is conditional on the assumed burned-timber price discount. Fourth,
-the adjusted-principal valuation sensitivity shows that the preferred subsidy
-can shift substantially when the value assigned to recovered burned timber
-changes. The subsidy, burned-price-discount, and adjusted-valuation analyses
-therefore provide a focused test of the policy and economic assumptions most
-directly connected to the thesis research questions.
+The burned-price multiplier scales the modeled price assigned to burned wood
+relative to the corresponding green-product price and predetermined annual
+grade mix. It therefore changes the burned-wood revenue component of the
+company's salvage margin and affects the subsidy required for salvage to become
+profitable. The multiplier does not change the forest inventory, fire rates,
+burned-volume generation, decay rate, harvest costs, transport costs, stumpage
+rates, or the physical salvage cap. The sensitivity analysis consequently
+isolates the effect of burned-wood market value on salvage participation and
+the associated economic outcomes.
+\paragraph{}
+The sensitivity pattern is summarized in Table~\ref{tab:burned_discount_sensitivity}.
+At a multiplier of 0.45, the activation interval was
+\$40.00--\$53.90/m$^3$, the first substantial recovery occurred at
+\$53.90/m$^3$, and the maximum-recovery subsidy was \$70.00/m$^3$. The average
+resource cost at maximum recovery was \$57.75/m$^3$. At 0.55, the activation
+interval shifted to \$30.80--\$40.00/m$^3$, the first substantial recovery
+occurred at \$40.00/m$^3$, and the maximum-recovery subsidy was \$65.00/m$^3$;
+average resource cost was \$49.70/m$^3$. At the baseline multiplier of 0.65, the activation interval was
+\$21.40--\$21.50/m$^3$, the first substantial recovery occurred at
+\$24.10/m$^3$, and the maximum-recovery subsidy was \$53.90/m$^3$. The
+corresponding average resource cost was \$41.64/m$^3$. At 0.75, salvage was
+active at zero subsidy, the first substantial recovery occurred at
+\$15.00/m$^3$, and average resource cost declined to \$33.59/m$^3$. At 0.85,
+salvage was also active at zero subsidy, the first substantial recovery again
+occurred at \$15.00/m$^3$, and average resource cost declined further to
+\$25.53/m$^3$. As shown in Figures~\ref{fig:sensitivity_activation} and
+\ref{fig:sensitivity_resource_cost}, maximum recovery remained 1,871,687
+m$^3$ for every multiplier, while the subsidy required for activation and the
+resource cost of recovery decreased as burned-wood value increased.

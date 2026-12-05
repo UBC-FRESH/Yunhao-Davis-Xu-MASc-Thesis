@@ -2,28 +2,28 @@
 \centering
 \begin{tikzpicture}[xshift=-0.5cm]
 \begin{axis}[
-    title={Salvage response to subsidy level},
+    title={Realized salvage response to subsidy level},
     xlabel={Salvage subsidy (\$/m$^3$)},
     ylabel={Total burned-wood salvage volume (m$^3$)},
     width=0.95\textwidth,
     height=8.5cm,
     title style={font=\bfseries, xshift=-1cm},
     xlabel style={xshift=-0.75cm},
-    xmin=23.5,
-    xmax=60.5,
+    xmin=0,
+    xmax=80,
     ymin=0,
     grid=major,
     scaled y ticks=false,
     yticklabel style={font=\scriptsize, /pgf/number format/fixed, /pgf/number format/1000 sep={,}},
-    xtick distance=5,
+    xtick distance=10,
     legend style={at={(0.98,0.02)}, anchor=south east},
     legend cell align={left},
 ]
-\addplot+[blue, thick, no markers] table [x=subsidy, y=total_salvage, col sep=comma]
-    {body_chapters/chap_3/subsidy_response.csv};
+\addplot+[blue, thick, no markers, const plot] table [x=subsidy, y=total_salvage, col sep=comma]
+    {body_chapters/chap_3/subsidy_response_fig.csv};
 \addlegendentry{Total salvage}
 \end{axis}
 \end{tikzpicture}
-\caption{Total burned-wood salvage volume as a function of the subsidy level.}
+\caption{Realized burned-wood salvage volume as a function of the subsidy level.}
 \label{fig:subsidy_response}
 \end{figure}
