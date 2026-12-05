@@ -34,7 +34,7 @@ single-pass model. Both models used a 100-year horizon, ten-year implementation
 periods, and the same burned-inventory boundary treatment. Single pass produced
 7.08\% less green harvest at all three subsidy levels. Its salvage was
 0.61\% higher at \$24.10/m$^3$, 4.71\% lower at \$30.80/m$^3$, and 23.98\%
-lower at \$53.90/m$^3$. The planning objective was 7.86\%, 7.82\%, and 7.66\%
+lower at \$53.90/m$^3$. The planning objective was 7.66\%, 7.62\%, and 7.45\%
 lower under single pass, while the discounted company objective was 5.14\%,
 5.13\%, and 5.15\% lower. These results indicate that repeated
 re-optimization changes the timing and allocation of harvest opportunities.
@@ -75,7 +75,7 @@ burned-inventory boundary treatment. In the reported comparison, both models
 reset burned inventory at each ten-year boundary. Alternative boundary
 assumptions could change the amount and timing of salvage. Finally, the framework requires
 external inventory and WS3/FEMIC inputs, so reproducibility depends on access
-to those data and dependencies.
+to those data and dependencies. Because the land-base allocation is derived, the bridge preserves aggregate THLB area and cohort structure but not the spatial location of the THLB or the full netdown sequence.
 
 \section{Further Research}
 
@@ -102,9 +102,9 @@ conditions. Complementarity constraints could then be linearized with binary
 variables and sufficiently large bounds, or handled using a mathematical
 program with equilibrium constraints. This would produce a mixed-integer
 bilevel or single-level reformulation. The main challenges would be the larger
-computational burden, complementarity linearization, multiple optimal agent
+computational burden, complementarity linearization, multiple optimal company
 responses, and the need to define how the principal treats ties or uncertainty
-in agent costs.
+in company costs.
 
 \subsection{Additional Model Extensions}
 \paragraph{}
@@ -115,7 +115,7 @@ burn-rate parameters, burned-harvest and transport costs, stumpage rates,
 discount rates, retention rates, and burned-price discounts. The framework
 could also be tested in additional Timber Supply Areas and validated against
 historical harvest and salvage records. Finally, future versions could connect the model to real-time fire, inventory,
-weather, and operational data. Such integration would allow offers and agent
+weather, and operational data. Such integration would allow offers and company
 responses to be updated as conditions change and would provide a stronger test
 of the framework's value for adaptive decision support.
 
@@ -123,10 +123,10 @@ of the framework's value for adaptive decision support.
 \paragraph{}
 This thesis demonstrates that an open-source principal--agent framework can
 represent important post-wildfire salvage trade-offs at the cohort and
-rolling-horizon level. The results show that subsidy policy, agent
+rolling-horizon level. The results show that subsidy policy, company
 profitability, burned-wood decay, and planning architecture jointly determine
 salvage outcomes. The framework is not a complete operational decision system,
 but it provides a transparent foundation for further development. In
-particular, a future bilevel formulation could connect the principal's policy
-objective directly to the agent's optimal response and provide a more complete
+particular, a future bilevel formulation could connect the government's policy
+objective directly to companies' optimal response and provide a more complete
 representation of strategic government--industry interaction.
