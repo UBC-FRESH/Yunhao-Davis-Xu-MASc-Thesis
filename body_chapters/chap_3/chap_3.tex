@@ -138,9 +138,9 @@ and illustrated in Figure~\ref{fig:payment_split}.
 \caption{Payment decomposition across subsidy levels. All values are 100-year totals.}
 \label{tab:q2_payment_split}
 \makebox[\textwidth][c]{%
-\begin{tabular}{>{\centering\arraybackslash}p{1.3cm}>{\centering\arraybackslash}p{1.5cm}>{\centering\arraybackslash}p{1.5cm}>{\centering\arraybackslash}p{1.7cm}>{\centering\arraybackslash}p{1.4cm}>{\centering\arraybackslash}p{1.6cm}>{\centering\arraybackslash}p{1.2cm}>{\centering\arraybackslash}p{1.3cm}>{\centering\arraybackslash}p{1.5cm}}
+\begin{tabular}{>{\centering\arraybackslash}p{1.3cm}>{\centering\arraybackslash}p{1.5cm}>{\centering\arraybackslash}p{1.5cm}>{\centering\arraybackslash}p{1.7cm}>{\centering\arraybackslash}p{1.6cm}>{\centering\arraybackslash}p{1.6cm}>{\centering\arraybackslash}p{1.8cm}>{\centering\arraybackslash}p{1.3cm}>{\centering\arraybackslash}p{1.5cm}}
 \toprule
-\shortstack[c]{\strut Subsidy\\\strut(\$/m$^3$)\\\strut} & \shortstack[c]{\strut $F$\\\strut(\$M)\\\strut} & \shortstack[c]{\strut $A$\\\strut(\$M)\\\strut} & \shortstack[c]{\strut $J$\\\strut(\$M)\\\strut} & \shortstack[c]{\strut Payment\\\strut(\$M)\\\strut} & \shortstack[c]{\strut Burned\\\strut stumpage\\\strut} & \shortstack[c]{\strut Company\\\strut gain\\\strut} & \shortstack[c]{\strut Resource\\\strut cost\\\strut} & \shortstack[c]{\strut Company\\\strut share\\\strut(\%) } \\
+\shortstack[c]{\strut Subsidy\\\strut(\$/m$^3$)\\\strut} & \shortstack[c]{\strut $F$\\\strut(\$M)\\\strut} & \shortstack[c]{\strut $A$\\\strut(\$M)\\\strut} & \shortstack[c]{\strut $J$\\\strut(\$M)\\\strut} & \shortstack[c]{\strut Realized\\\strut subsidy\\\strut(\$M)\\\strut} & \shortstack[c]{\strut Burned\\\strut stumpage\\\strut} & \shortstack[c]{\strut Additional\\\strut company\\\strut profit\\\strut} & \shortstack[c]{\strut Resource\\\strut cost\\\strut} & \shortstack[c]{\strut Company\\\strut share\\\strut(\%) } \\
 \midrule
 24.10 & 2,949.927 & 6,051.829 & 9,001.756 & 3.552 & 0.037 & 0.035 & 3.481 & 0.97 \\
 30.80 & 2,942.719 & 6,052.962 & 8,995.681 & 10.810 & 0.088 & 1.167 & 9.556 & 10.79 \\
@@ -154,7 +154,7 @@ and illustrated in Figure~\ref{fig:payment_split}.
 \subsection{Changes in economic accounts}
 \paragraph{}
 Across the subsidy levels in Table~\ref{tab:q2_payment_split}, the government
-fiscal position declined from \$2,949.927 million at \$24.10/m$^3$ to
+net fiscal position declined from \$2,949.927 million at \$24.10/m$^3$ to
 \$2,942.719 million at \$30.80/m$^3$, \$2,853.026 million at
 \$53.90/m$^3$, and \$2,804.175 million at \$80.00/m$^3$. In contrast,
 undiscounted company profit increased from \$6,051.829 million at
@@ -248,7 +248,7 @@ million, while the discounted company objectives were \$2,162.769 million and
 \$2,051.687 million. At \$53.90/m$^3$, the planning objectives were
 \$2,659.537 million and \$2,461.306 million, and the discounted company
 objectives were \$2,169.918 million and \$2,058.100 million. Using the single-pass-minus-rolling-horizon convention, the planning objective
-was 7.86\%, 7.82\%, and 7.66\% lower under single pass at the three subsidy
+was 7.66\%, 7.62\%, and 7.45\% lower under single pass at the three subsidy
 levels. The discounted company objective was 5.14\%, 5.13\%, and 5.15\%
 lower, respectively. These objective comparisons are also shown in
 Figure~\ref{fig:q3_comparison}.
@@ -272,7 +272,7 @@ harvesting and transport costs, stumpage rates, discount rate, and solver
 settings. Each scenario therefore ran the complete WS3--government--company
 pipeline, replayed the annual harvest, fire, salvage, and decay sequence, and
 recorded realized salvage, anticipated salvage, subsidy payment, planning
-objective, government fiscal position, company profit, total surplus, and
+objective, government net fiscal position, company profit, total surplus, and
 resource cost. The
 final results use the summary in Table~\ref{tab:burned_discount_sensitivity}
 and the 49-point full grid used to resolve the sensitivity response. Figures~\ref{fig:sensitivity_activation} and~\ref{fig:sensitivity_resource_cost}
